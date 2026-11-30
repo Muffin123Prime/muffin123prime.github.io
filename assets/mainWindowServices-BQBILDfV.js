@@ -1,0 +1,1 @@
+import{_ as e,h as t}from"./index-RTKCavhb.js";import{D as n,b as r,k as i,y as a}from"./player-BYuoDANf.js";import{Rt as o}from"./ui-BW6idGM_.js";function s(){return typeof window>`u`?()=>{}:window.linerElectron?.onBundleStamp?.(t=>e(`gray`,`bundle`,t))??(()=>{})}function c(){t(),r(),i(),n(),a(),o(),s()}export{c as initMainWindowServices};
