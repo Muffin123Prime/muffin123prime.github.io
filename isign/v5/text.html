@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>iSign · Sprechtext · Version 5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2337c8f5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"InterD";src:url(fonts/InterDisplay-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"InterD";src:url(fonts/InterDisplay-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+:root{--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e3e8;--a:#2f7bff;--bg:#f5f5f7}
+*{box-sizing:border-box;margin:0}
+body{font-family:"InterD",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header h1{font-size:40px;line-height:1.05;letter-spacing:-.035em;font-weight:600}
+header p{color:var(--mut);margin-top:8px}
+.btn{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d2d2d7 inset}
+.neu{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#34c759;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.check li b{display:block}
+.src li{word-break:break-word}
+.src small{display:block;color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.stats div{background:#fff;border-radius:16px;padding:14px 12px;text-align:center}
+.stats b{display:block;font-size:26px;letter-spacing:-.03em}
+.stats span{font-size:13px;color:var(--mut)}
+h2{font-size:26px;letter-spacing:-.03em;font-weight:600;margin:44px 0 12px}
+h2 small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin-bottom:4px}
+.box{background:#fff;border-radius:20px;padding:18px 18px 6px;margin-bottom:14px}
+.box h3{font-size:19px;letter-spacing:-.02em;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.box h3 span{font-size:13px;font-weight:400;color:var(--mut);white-space:nowrap}
+.step{padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.key{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--a);border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.do{font-size:14px;color:var(--a);margin-bottom:4px}
+.say{font-size:18px}
+ul{padding-left:20px}
+li{margin:0 0 10px}
+li b{font-weight:600}
+dl dt{font-weight:600;margin-top:14px}
+dl dd{color:#3a3a3d;margin:2px 0 0}
+kbd{font:inherit;font-size:14px;border:1px solid #c7c7cc;border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:#fff}
+.src a{color:var(--a);word-break:break-word}
+.box a{color:var(--a)}
+.fine{font-size:14px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+@media print{body{background:#fff;font-size:12pt}.btn{display:none}.box{break-inside:avoid;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>iSign · Sprechtext</h1>
+    <p>Version 5 vom 6. Dezember 2026. Der komplette Text zur Präsentation. Jede blaue Marke bedeutet: einmal Leertaste drücken. Neue Folien sind grün markiert.</p>
+    <a class="btn" href="./">Zur Präsentation</a> <a class="btn ghost" href="folien.pdf">Folien als PDF</a> <a class="btn ghost" href="../">Alle Versionen</a>
+    <div class="stats">
+      <div><b id="s-time">17 min</b><span>Richtzeit</span></div>
+      <div><b id="s-words">0</b><span>Wörter</span></div>
+      <div><b id="s-keys">0</b><span>Mal Leertaste</span></div>
+    </div>
+  </header>
+
+  <h2><small>Vor dem Start</small>Bedienung</h2>
+  <div class="box" style="padding-bottom:12px">
+    <ul>
+      <li><kbd>Leertaste</kbd> oder <kbd>→</kbd> geht einen Schritt weiter. <kbd>←</kbd> geht einen Schritt zurück. Ein Presenter funktioniert auch.</li>
+      <li><kbd>F</kbd> schaltet auf Vollbild. Das zuerst drücken.</li>
+      <li><kbd>N</kbd> blendet unten den Sprechtext zur aktuellen Folie ein. Nur zum Üben, bei der Prüfung ausschalten.</li>
+      <li><kbd>T</kbd> schaltet in der Bäcker-Szene eine Computerstimme ein, die die Sätze der Brille vorliest. Vorher am Prüfungsrechner testen.</li>
+      <li>Die Seite fünf Minuten vorher öffnen und danach nicht neu laden. Dann läuft alles auch weiter, wenn das Internet ausfällt.</li>
+      <li>Kein Internet am Prüfungsrechner? Die <a href="isign-v5-offline.zip">Offline-Kopie (ZIP)</a> auf einen Stick laden, entpacken und <b>index.html</b> mit Chrome oder Edge öffnen.</li>
+      <li>Am Tablet: rechts tippen geht weiter, ganz links tippen geht zurück.</li>
+      <li>Auf Folie 9 bis 12 laufen kleine Szenen in einer Schleife. Ihr müsst nicht auf ein Ende warten. Klickt weiter, wenn ihr mit dem Satz fertig seid.</li>
+    </ul>
+  </div>
+
+  <h2><small>Aus dem Blatt vom Lehrer</small>Was verlangt wird und wo es steckt</h2>
+  <div class="box check" style="padding-bottom:12px">
+    <ul>
+      <li><b>Forscherfrage nennen und am Schluss wieder aufgreifen</b>Die Leitfrage steht auf Folie 6. Folie 30 beantwortet sie.</li>
+      <li><b>Begründen, warum ihr dieses Thema gewählt habt</b>Folie 5 zeigt den Weg vom Oberthema Kommunikation zu gehörlosen Menschen. Folie 7 nennt, was euch wichtig war. Folie 8 bis 13 zeigen, was es schon gibt und was fehlt.</li>
+      <li><b>Das Produkt zeigen und seine Entstehung dokumentieren</b>Folie 15 zeigt, wie aus der Skizze die Brille wird. Folie 16 zeigt sie in 3D. Folie 22 fasst die Entstehung zusammen.</li>
+      <li><b>Jedes Gruppenmitglied hat ein eigenes Unterthema und 5 bis 10 Minuten</b>Die Präsentation hat drei Teile zu je etwa fünf Minuten. Ein Vorschlag für die Unterthemen: erstens Kommunikation ohne Gehör, zweitens die Technik von iSign, drittens Markt und Finanzierung. Die Unterthemen und Forscherfragen müsst ihr mit eurer Mentorin oder eurem Mentor festlegen.</li>
+      <li><b>Frei vortragen</b>Den eingeblendeten Sprechtext (Taste N) nur zum Üben benutzen.</li>
+      <li><b>Folien ausdrucken und in den Anhang der Projektmappe legen</b>Dafür gibt es oben die Folien als PDF, acht Folien pro Seite.</li>
+      <li><b>Quellen mit Titel, vollständiger Adresse und letztem Zugriff</b>Genau so stehen sie unten auf dieser Seite.</li>
+      <li><b>Prüfen, ob die Präsentationsform in der Schule funktioniert</b>Die Seite vorher am Rechner und am Beamer der Schule öffnen. Sie braucht einen aktuellen Browser und beim Laden Internet.</li>
+      <li><b>Termine</b>Abgabe von Mappe und Produkt bis Freitag, 19. Februar 2027, 12 Uhr. Präsentation am 8. oder 9. März 2027 ab 18 Uhr.</li>
+    </ul>
+  </div>
+
+  <div id="script"></div>
+
+  <h2><small>Strategie</small>So fesselt ihr das Publikum</h2>
+  <div class="box" style="padding-bottom:12px">
+    <ul>
+      <li><b>Kein „Hallo, unser Thema ist“.</b> Ihr startet mit dem Satz „Stellt euch vor“. Die ersten 30 Sekunden entscheiden, ob jemand zuhört.</li>
+      <li><b>Pausen aushalten.</b> Nach „Und niemand versteht euch“ drei Sekunden schweigen. Die Stille ist der Einstieg.</li>
+      <li><b>Erst das Problem, dann die Lösung.</b> Die ersten Folien sind dunkel, ab der Brille wird es hell. Das Publikum soll die Lösung herbeiwünschen, bevor es sie sieht.</li>
+      <li><b>Eine Zahl pro Folie.</b> 80.000. 9 von 10. 85 Euro. Mehr merkt sich niemand.</li>
+      <li><b>Ein Mensch statt einer Statistik.</b> Mia macht das Problem greifbar. Sagt offen, dass sie ausgedacht ist.</li>
+      <li><b>Zeigen statt erzählen.</b> Die Skizze, die zum Produkt wird, und die Bäcker-Szene erklären mehr als jeder Satz. Lasst sie kurz wirken.</li>
+      <li><b>Einwände selbst ansprechen.</b> Akku, Regen, Datenschutz, Preis. Wer die Kritik vorwegnimmt, wirkt vorbereitet.</li>
+      <li><b>Preisanker.</b> Erst die 85 Euro pro Stunde, dann euer Preis. So wirken 1.099 Euro klein.</li>
+      <li><b>Die Klammer.</b> Der Schluss greift den Anfang auf. Aus der flachen Linie wird wieder eine Stimme.</li>
+      <li><b>Zum Publikum sprechen, nicht zur Wand.</b> Wer gerade nicht spricht, drückt die Leertaste.</li>
+      <li><b>Mit Stoppuhr proben.</b> Die ganze Präsentation dauert rund 15 Minuten. Jeder der drei Teile sollte bei etwa fünf Minuten liegen.</li>
+    </ul>
+  </div>
+
+  <h2><small>Für die Fragerunde</small>Mögliche Fragen und Antworten</h2>
+  <div class="box" style="padding-bottom:16px">
+    <dl>
+      <dt>Gibt es so etwas schon?</dt>
+      <dd>Teile davon, siehe Folie 9 bis 12. Untertitel-Brillen kann man kaufen. Google übersetzt seit Sommer 2026 auf dem Pixel 11 Gebärden in Text, bisher nur von der amerikanischen Gebärdensprache ins Englische. Forschende haben 2026 Ringe gezeigt, die rund hundert Gebärden mit knapp 90 Prozent Trefferquote erkennen. Eine Brille mit Uhr, die beide Richtungen in Deutscher Gebärdensprache kann, haben wir nicht gefunden.</dd>
+      <dt>Ist Google nicht schon weiter als ihr?</dt>
+      <dd>Google kann eine Richtung: Gebärden werden zu Text, auf dem Handy und bisher nur auf Englisch. Google schreibt selbst, dass es bei seltenen Gebärden und schnellem Fingeralphabet noch Fehler gibt. Für uns ist das eine gute Nachricht, denn es zeigt, dass die Technik hinter iSign realistisch wird.</dd>
+      <dt>Gibt es nicht auch Handschuhe, die Gebärden übersetzen?</dt>
+      <dd>Ja, zum Beispiel den BrightSign-Handschuh. Er kostet 3.699 Euro, sitzt nur an einer Hand, und man muss ihm jede Gebärde einzeln beibringen. Und er zeigt der gehörlosen Person keine Gebärden zurück.</dd>
+      <dt>Wie gut kann eine KI Gebärdensprache wirklich?</dt>
+      <dd>Das ist der schwierigste Teil. Hände, Mimik und Körper tragen gleichzeitig Bedeutung, und jedes Land hat eine eigene Gebärdensprache. Deshalb hat die Brille zwei Kameras und eine Sensorleiste, und deshalb starten wir mit einer Sprache, der DGS.</dd>
+      <dt>Ersetzt iSign Dolmetscher?</dt>
+      <dd>Nein. Vor Gericht, bei einer Operation oder in einer Prüfung bleiben Menschen wichtig. Avatare stoßen bei komplizierten Inhalten an Grenzen. iSign ist für die vielen kleinen Momente gedacht, für die es nie einen Dolmetscher gäbe.</dd>
+      <dt>Warum eine Uhr und nicht einfach Untertitel in der Brille?</dt>
+      <dd>Weil Deutsch für viele Gehörlose eine Fremdsprache ist. Studien zufolge haben 60 bis 80 Prozent Probleme beim Lesen. Die Uhr zeigt deshalb Gebärden. Untertitel gibt es zusätzlich.</dd>
+      <dt>Was ist mit dem Datenschutz?</dt>
+      <dd>Die Übersetzung läuft im Chip der Brille, nicht im Internet. Bilder werden nicht gespeichert. Ein Licht an der Vorderseite zeigt jedem, wann die Kamera läuft.</dd>
+      <dt>Warum kostet das 1.099 Euro?</dt>
+      <dd>Eine Smart-Brille und eine Smartwatch kosten zusammen ähnlich viel. Und zum Vergleich: Für ein einzelnes Hörgerät gilt bei den Krankenkassen ein Festbetrag von rund 700 Euro.</dd>
+      <dt>Zahlt die Krankenkasse das sicher?</dt>
+      <dd>Nein, das ist unser Ziel. Dafür müsste iSign ins Hilfsmittelverzeichnis aufgenommen werden. Im Einzelfall können Kassen aber auch Hilfsmittel bezahlen, die dort noch nicht stehen.</dd>
+      <dt>Warum verkauft ihr über Hörakustiker?</dt>
+      <dd>Weil sie die Kundinnen und Kunden schon kennen und ohnehin mit den Krankenkassen abrechnen. Und eine Brille muss man anprobieren.</dd>
+      <dt>Mit wem würdet ihr iSign testen?</dt>
+      <dd>Mit dem Deutschen Gehörlosen-Bund. Er hat 16 Landesverbände, über die man Testerinnen und Tester in ganz Deutschland erreicht.</dd>
+      <dt>Wollen gehörlose Menschen so etwas überhaupt?</dt>
+      <dd>Das muss man sie fragen, und deshalb würden wir iSign gemeinsam mit Gehörlosen entwickeln. Viele verstehen Gehörlosigkeit nicht als Mangel, sondern als eigene Sprache und Kultur. iSign will nichts reparieren. Es übersetzt zwischen zwei Sprachen.</dd>
+    </dl>
+  </div>
+
+  <h2><small>Belege</small>Quellen</h2>
+  <div class="box src" style="padding-bottom:12px">
+    <p style="font-size:14px;color:var(--mut);margin-bottom:12px">So verlangt es das Blatt: Titel der Seite, vollständige Adresse, letzter Zugriff. Wenn ihr eine Seite selbst noch einmal öffnet, tragt euer eigenes Datum ein.</p>
+    <ul>
+      <li>Deutscher Gehörlosen-Bund e. V.: Stellungnahme 06/2019 zu den Zahlen der Schwerbehindertenstatistik<small><a href="https://www.taubenschlag.de/wp-content/uploads/2019/07/dgb_06_2019_Stellungnahme.pdf#page=1">https://www.taubenschlag.de/wp-content/uploads/2019/07/dgb_06_2019_Stellungnahme.pdf</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Planet Wissen: Menschen mit Behinderungen: Gehörlosigkeit<small><a href="https://www.planet-wissen.de/gesellschaft/behinderungen/gehoerlose_leben_in_der_stille/index.html#:~:text=werden%20im%20Schnitt%20t%C3%A4glich%20zwei">https://www.planet-wissen.de/gesellschaft/behinderungen/gehoerlose_leben_in_der_stille/index.html</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Universität zu Köln, Projekt IDeALL: Briefing Note. Neu zugewanderte taube und schwerhörige Schüler*innen<small><a href="https://ideall.uni-koeln.de/sites/IDeALL/user_upload/Briefing_note_IDEALL_deutsch.pdf#page=5">https://ideall.uni-koeln.de/sites/IDeALL/user_upload/Briefing_note_IDEALL_deutsch.pdf</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Berliner Zeitung: Gehörlose Kinder werden in unserer Gesellschaft benachteiligt – mit dramatischen Folgen<small><a href="https://www.berliner-zeitung.de/article/gehoerlose-kinder-werden-in-unserer-gesellschaft-benachteiligt-mit-dramatischen-folgen-2283689#:~:text=beherrschen%20keine%20Geb%C3%A4rdensprache">https://www.berliner-zeitung.de/article/gehoerlose-kinder-werden-in-unserer-gesellschaft-benachteiligt-mit-dramatischen-folgen-2283689</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Landesamt für Gesundheit und Soziales Berlin, Inklusionsamt: Anerkannte Honorar- bzw. Stundensätze für Kommunikationshilfen ab Einsatzdatum 01.11.2024<small><a href="https://www.berlin.de/lageso/behinderung/inklusionsamt-arbeit-und-behinderung/arbeitnehmer/09-2025_stundensaetze-kommunikationshilfen_ab-11-2024.pdf#page=1">https://www.berlin.de/lageso/behinderung/inklusionsamt-arbeit-und-behinderung/arbeitnehmer/09-2025_stundensaetze-kommunikationshilfen_ab-11-2024.pdf</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Deutsches Ärzteblatt: Erste taube Bundestagsabgeordnete: Zu wenig Gebärden-Übersetzer<small><a href="https://www.aerzteblatt.de/themen/menschen-mit-behinderungen/erste-taube-bundestagsabgeordnete-zu-wenig-gebaerden-uebersetzer-6609f812-ac18-444f-abb7-f1ee94d7f6b2#:~:text=beklagt%20einen%20Mangel%20an">https://www.aerzteblatt.de/themen/menschen-mit-behinderungen/erste-taube-bundestagsabgeordnete-zu-wenig-gebaerden-uebersetzer-6609f812-ac18-444f-abb7-f1ee94d7f6b2</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Bundeszentrale für politische Bildung: Internationaler Tag der Gebärdensprachen<small><a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/571090/internationaler-tag-der-gebaerdensprachen/#:~:text=60%20bis%2080">https://www.bpb.de/kurz-knapp/hintergrund-aktuell/571090/internationaler-tag-der-gebaerdensprachen/</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Hearing Tracker: Hören mit den Augen: Ein Testbericht zu Live-Captioning-Brillen<small><a href="https://www.hearingtracker.com/de/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses#:~:text=auf%20beiden%20Gl%C3%A4sern%20an">https://www.hearingtracker.com/de/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Meta: How to use live captions on Meta Ray-Ban Display<small><a href="https://www.meta.com/help/ai-glasses/23879220601763496/#:~:text=is%20only%20available%20in%20English">https://www.meta.com/help/ai-glasses/23879220601763496/</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Business Punk: Wenn Avatare mit den Händen sprechen – KI gibt Gehörlosen Stimme online<small><a href="https://www.business-punk.com/wenn-avatare-mit-den-haenden-sprechen-ki-gibt-gehoerlosen-stimme-online/#:~:text=in%20DGS%20%C3%BCbersetzen%20kann">https://www.business-punk.com/wenn-avatare-mit-den-haenden-sprechen-ki-gibt-gehoerlosen-stimme-online/</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Hand Talk: Hand Talk App<small><a href="https://www.handtalk.me/en/app#:~:text=from%20English%20to%20American%20Sign%20Language">https://www.handtalk.me/en/app</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Tess Relay-Dienste: TeSign - Gebärdensprachdolmetschdienst<small><a href="https://www.tess-relay-dienste.de/dienste/tesign#:~:text=stellen%20eine%20Telefonverbindung%20zur%20gew%C3%BCnschten">https://www.tess-relay-dienste.de/dienste/tesign</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Tess Relay-Dienste: Kosten<small><a href="https://www.tess-relay-dienste.de/kosten#:~:text=Gespr%C3%A4chsgeb%C3%BChren%20TeSign%20pro%20Minute">https://www.tess-relay-dienste.de/kosten</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Bundesnetzagentur: Vermittlungsdienst für gehörlose und hörgeschädigte Menschen<small><a href="https://bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Vermittlungsdienst/start.html#:~:text=wird%20eine%20Videoverbindung%20zu%20einem">https://bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Vermittlungsdienst/start.html</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>Google DeepMind: Putting sign language AI into users&#x27; hands<small><a href="https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/#:~:text=American%20Sign%20Language%20%28ASL%29%20to%20English">https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>MindTecStore: BrightSign - Sign Language Translator Glove V2<small><a href="https://www.mindtecstore.com/brightsign-sign-language-translator-gloves-for-people-with-hearing-and-language-impairments#:~:text=train%20the%20glove%20on%20your%20own%20signs">https://www.mindtecstore.com/brightsign-sign-language-translator-gloves-for-people-with-hearing-and-language-impairments</a><br>Letzter Zugriff: 04.12.2026</small></li>
+      <li>betanet, beta Institut gemeinnützige GmbH: Hörhilfen<small><a href="https://www.betanet.de/hoerhilfen.html#:~:text=H%C3%B6rhilfen%20z%C3%A4hlen%20zu%20den%20Hilfsmitteln">https://www.betanet.de/hoerhilfen.html</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Gemeinsamer Bundesausschuss: Hilfsmittel<small><a href="https://www.g-ba.de/themen/veranlasste-leistungen/hilfsmittel/#:~:text=Seh%2D%20und%20H%C3%B6rhilfen">https://www.g-ba.de/themen/veranlasste-leistungen/hilfsmittel/</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>GKV-Spitzenverband: Antragsverfahren zum Hilfsmittelverzeichnis<small><a href="https://www.gkv-spitzenverband.de/krankenversicherung/hilfsmittel/hilfsmittelverzeichnis/antragsverfahren/antragsverfahren.jsp#:~:text=erfolgt%20auf%20Antrag%20der%20Hersteller">https://www.gkv-spitzenverband.de/krankenversicherung/hilfsmittel/hilfsmittelverzeichnis/antragsverfahren/antragsverfahren.jsp</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Bundesgesundheitsministerium: Hilfsmittel<small><a href="https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/h/hilfsmittel.html#:~:text=gilt%20die%20Zuzahlungsregel%20von%20zehn%20Prozent">https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/h/hilfsmittel.html</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Studyflix: Marketing-Mix<small><a href="https://studyflix.de/wirtschaft/marketing-mix-1418#:~:text=Er%20unterteilt%20die%20verschiedenen">https://studyflix.de/wirtschaft/marketing-mix-1418</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Akademie für Hörakustik, Campus Hörakustik Lübeck: Faktenblatt Hörakustik. Hörakustik ist modernes Handwerk<small><a href="https://www.afh-luebeck.de/wp-content/uploads/2026/05/faktenblatt-hoerakustik-mai-2026.pdf#page=1">https://www.afh-luebeck.de/wp-content/uploads/2026/05/faktenblatt-hoerakustik-mai-2026.pdf</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>inFranken.de, Agentur dpa: Werden wir alle schwerhörig? Massiver Anstieg an Hörgeräte-Nutzern erwartet<small><a href="https://www.infranken.de/bayern/werden-wir-alle-schwerhoerig-massiver-anstieg-an-hoergeraete-nutzern-erwartet-art-5781254#:~:text=rund%207250">https://www.infranken.de/bayern/werden-wir-alle-schwerhoerig-massiver-anstieg-an-hoergeraete-nutzern-erwartet-art-5781254</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Deutscher Gehörlosen-Bund e. V.: Pressemitteilung 01/2019. Vorstellung der politischen Arbeitsstruktur und des Organigramms des Deutschen Gehörlosen-Bundes<small><a href="https://dglb.de/browser/3790/dgb_01_2019_Pressemitteilung.pdf#page=1">https://dglb.de/browser/3790/dgb_01_2019_Pressemitteilung.pdf</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Vereinte Nationen: International Day of Sign Languages<small><a href="https://www.un.org/en/observances/sign-languages-day#:~:text=The%20choice%20of%2023%20September%20commemorates">https://www.un.org/en/observances/sign-languages-day</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>Bundeszentrale für politische Bildung: Internationaler Tag der Gebärdensprache<small><a href="https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/513383/internationaler-tag-der-gebaerdensprache/#:~:text=Weltweit%20gibt%20es%2070%20Millionen">https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/513383/internationaler-tag-der-gebaerdensprache/</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>deutschland.de: Erklärt: Deutsche Gebärdensprache<small><a href="https://www.deutschland.de/de/topic/leben/deutschland-sprache-deutsche-gebaerdensprache#:~:text=sprechen%20mindestens%20200.000%20Menschen">https://www.deutschland.de/de/topic/leben/deutschland-sprache-deutsche-gebaerdensprache</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>wissenschaft.de, Bild der Wissenschaft: KI-Ringe übersetzen Gebärdensprache<small><a href="https://www.wissenschaft.de/technik-digitales/ki-ringe-uebersetzen-gebaerdensprache/#:~:text=kann%20Geb%C3%A4rdensprache%20in%20Echtzeit%20%C3%BCbersetzen">https://www.wissenschaft.de/technik-digitales/ki-ringe-uebersetzen-gebaerdensprache/</a><br>Letzter Zugriff: 03.12.2026</small></li>
+      <li>SWI swissinfo.ch: Taugt künstliche Intelligenz für Gebärdensprache?<small><a href="https://www.swissinfo.ch/ger/schweizer-ki/taugt-k%c3%bcnstliche-intelligenz-f%c3%bcr-geb%c3%a4rdensprache/90131119#:~:text=durch%20den%20visuellen%20Charakter%20der%20Geb%C3%A4rdensprache">https://www.swissinfo.ch/ger/schweizer-ki/taugt-k%c3%bcnstliche-intelligenz-f%c3%bcr-geb%c3%a4rdensprache/90131119</a><br>Letzter Zugriff: 03.12.2026</small></li>
+    </ul>
+  </div>
+
+  <p class="fine">iSign ist eine Konzeptstudie für eine Präsentationsprüfung. Das Produkt, seine technischen Daten, die Preise und die Person Mia sind ausgedacht. Die Zahlen zur Lage gehörloser Menschen stammen aus den genannten Quellen. Produktbilder, Skizzen, 3D-Modell und Präsentation sind mit KI-Werkzeugen entstanden.</p>
+</main>
+
+<script src="data/script.js"></script>
+<script>
+(function () {
+  var parts = { 1: ['Teil 1', 'Das Problem und unsere Leitfrage'], 2: ['Teil 2', 'Das Produkt'], 3: ['Teil 3', 'Markt, Preis und Antwort'] };
+  var root = document.getElementById('script');
+  var words = 0, keys = 0, secs = 0, lastPart = null, html = '';
+  var fmt = function (s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+  var partTime = {};
+  window.DECK.forEach(function (d) { if (d.part) partTime[d.part] = (partTime[d.part] || 0) + d.time; });
+  window.DECK.forEach(function (d, i) {
+    if (!d.part) { keys += d.steps.length; return; }
+    if (d.part !== lastPart) {
+      lastPart = d.part;
+      html += '<h2><small>' + parts[d.part][0] + ' · etwa ' + fmt(partTime[d.part]) + ' Minuten</small>' + parts[d.part][1] + '</h2>';
+    }
+    html += '<div class="box"><h3><span style="font-size:inherit;font-weight:inherit;color:inherit;white-space:normal">Folie ' + i + ' · ' + d.title + (d.neu ? '<i class="neu">Neu</i>' : '') + '</span><span>ab ' + fmt(secs) + '</span></h3>';
+    d.steps.forEach(function (s, k) {
+      keys++;
+      html += '<div class="step">' + '<span class="key">' + (k === 0 ? 'Leertaste · neue Folie' : 'Leertaste') + '</span>'
+        + (s.do ? '<div class="do">' + s.do + '</div>' : '')
+        + (s.say ? '<div class="say">' + s.say + '</div>' : '') + '</div>';
+      if (s.say) words += s.say.split(/\s+/).length;
+    });
+    html += '</div>';
+    secs += d.time;
+  });
+  root.innerHTML = html;
+  document.getElementById('s-words').textContent = words.toLocaleString('de-DE');
+  document.getElementById('s-keys').textContent = keys - 1;
+  document.getElementById('s-time').textContent = fmt(secs) + ' min';
+})();
+</script>
+</body>
+</html>

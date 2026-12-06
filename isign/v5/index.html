@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>iSign · Präsentation · Version 5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="iSign. Konzeptstudie für eine Schulpräsentation.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2337c8f5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/InterDisplay-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.4"/><circle class="f" cx="17.3" cy="6.9" r=".9"/></symbol>
+  <symbol id="i-sensor" viewBox="0 0 24 24"><rect x="2.5" y="9" width="19" height="6" rx="3"/><circle class="f" cx="7.5" cy="12" r="1"/><circle class="f" cx="12" cy="12" r="1"/><circle class="f" cx="16.5" cy="12" r="1"/><path d="M7 5.5c1.5-1.2 3.2-1.8 5-1.8s3.500.6 5 1.800M7 18.500c1.500 1.200 3.200 1.800 5 1.800s3.500-.6 5-1.800"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6l-4.500 4H4z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.500"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-batt" viewBox="0 0 24 24"><rect x="2.500" y="7.500" width="16.500" height="9" rx="2.500"/><path d="M21.500 10.500v3"/><rect class="f" x="5" y="10" width="8" height="4" rx="1"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.500V5.200a1.400 1.400 0 0 1 2.800 0V11m0-6.800a1.400 1.400 0 0 1 2.800 0V11m0-5.300a1.400 1.400 0 0 1 2.800 0V12m0-3.800a1.400 1.400 0 0 1 2.800 0v6.300c0 3.600-2.700 6.500-6.300 6.500-2.400 0-4-.9-5.300-2.900L4.300 15c-.8-1.300.9-2.500 1.900-1.500L8 15.500"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200"/><path d="M8.800 6.500l.7-3.500h5l.7 3.500M8.800 17.500l.7 3.500h5l.7-3.500"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M7 11.500h4M7 15h7M14 11.500h3"/></symbol>
+  <symbol id="i-vib" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2.500"/><path d="M4.500 9v6M2 10.500v3M19.500 9v6M22 10.500v3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 1 1 12 0v5.500l1.500 2h-15l1.500-2zM10 21.200h4"/></symbol>
+  <symbol id="i-nonet" viewBox="0 0 24 24"><path d="M3.500 3.500l17 17M4.500 12.300a11 11 0 0 1 3.800-2.300M19.500 12.300a11 11 0 0 0-6-2.900M8.300 15.800a5.300 5.300 0 0 1 3-1.500"/><circle class="f" cx="12" cy="19" r="1.100"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500c3 3.600 5.500 6.700 5.500 10a5.500 5.500 0 0 1-11 0c0-3.300 2.500-6.400 5.500-10z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.300A8.500 8.500 0 1 1 9.700 4 6.800 6.800 0 0 0 20 14.300z"/></symbol>
+  <symbol id="i-noise" viewBox="0 0 24 24"><path d="M3 11v2M7 8v8M11 4.500v15M15 8.500v7M19 10.500v3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6L12 3z"/><path d="M8.800 12l2.300 2.300 4.100-4.300"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M3 20c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M17 7a4 4 0 0 1 0 5M19.500 4.800a7.200 7.200 0 0 1 0 9.400"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9.500a5.500 5.500 0 0 1 11 0c0 2.800-2 3.700-3 5.200-.9 1.400-.6 4.300-3.300 4.300-1.500 0-2.500-.9-2.700-2.300"/><path d="M10 10a2.500 2.500 0 0 1 5 0c0 1.200-1 1.700-1.600 2.400"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.200"/><path d="M3.500 21c0-4.500 3.800-7.500 8.500-7.500s8.500 3 8.500 7.500"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15M15 4.5l4 4-4 4M20 15.5H5M9 11.5l-4 4 4 4"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.800a6.500 6.500 0 1 0 0 10.400M4 10.500h9M4 13.500h9"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4.500 10V20h15V10M3 9.500l1.500-5h15l1.500 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9.500 20v-5.500h5V20"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4.500v-13L7 10H4zM18.500 9.500a4 4 0 0 1 0 5M8 14.500l1.300 5h2.700l-1-4.200"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.500 4.500v9L12 21l-8.500-4.500v-9L12 3zM3.500 7.500L12 12l8.500-4.500M12 12v9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><path d="M5 12c2.300-3.200 4.700-3.200 7 0s4.700 3.200 7 0"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></symbol>
+  <symbol id="i-kid" viewBox="0 0 46 64"><circle cx="23" cy="13" r="11.500"/><path d="M2 64c0-15 9-27 21-27s21 12 21 27z"/></symbol>
+</svg>
+
+<div id="viewport">
+<div id="stage">
+
+  <!-- 0 · Start -->
+  <section class="slide dark" id="start">
+    <div class="ring"></div>
+    <p class="hint">Weiter mit <kbd>Leertaste</kbd> · Zurück mit <kbd>←</kbd> · Vollbild <kbd>F</kbd> · Sprechtext <kbd>N</kbd></p>
+  </section>
+
+  <!-- 1 · Stille -->
+  <section class="slide dark" id="stille" data-trans="fade">
+    <p class="h2 words" data-dim="1">Stell dir vor, du hast etwas<br>Wichtiges zu sagen.</p>
+    <p class="h2 words l2" data-step="1">Und niemand versteht dich.</p>
+    <canvas class="wave" width="3000" height="600"></canvas>
+  </section>
+
+  <!-- 2 · 80.000 -->
+  <section class="slide dark" id="zahl80" data-trans="zoom">
+    <div class="bignum grad"><span class="count" data-to="80000" data-dur="2400">0</span></div>
+    <p class="lead rise" style="--i:3">gehörlose Menschen leben in Deutschland.</p>
+    <div class="dots"></div>
+    <p class="dots-cap rise" style="--i:5">Ein Punkt steht für 1.000 Menschen.</p>
+    <p class="lead l2" data-step="1">Und jeden Tag kommen im Schnitt <b>zwei gehörlose Kinder</b> zur Welt.</p>
+    <p class="src">Quellen: Deutscher Gehörlosen-Bund · Planet Wissen</p>
+  </section>
+
+  <!-- 3 · 9 von 10 -->
+  <section class="slide dark" id="familie" data-trans="rise">
+    <div class="kids"></div>
+    <p class="h2 words"><span class="grad">Mehr als 9 von 10</span> Kindern mit<br>Hörbehinderung haben hörende Eltern.</p>
+    <p class="lead" data-step="1">Die meisten dieser Eltern können keine Gebärdensprache.</p>
+    <p class="h3 punch words" data-step="1" style="--d:500ms">Eine Familie. Zwei Sprachen.</p>
+    <p class="src">Quellen: Universität zu Köln (IDeALL) · Berliner Zeitung</p>
+  </section>
+
+  <!-- 4 · Mias Tag -->
+  <section class="slide dark" id="alltag" data-trans="rise">
+    <p class="eyebrow rise">Ein ganz normaler Tag</p>
+    <h2 class="h2 words">Stellt euch <span class="grad">Mia</span> vor. 16 Jahre, gehörlos.</h2>
+    <div class="cards">
+      <article class="card" data-step="1"><time>08:10 Uhr</time><h3>Beim Bäcker</h3><p>Sie zeigt mit dem Finger. Die Nachfrage versteht sie nicht.</p></article>
+      <article class="card" data-step="2"><time>11:30 Uhr</time><h3>Beim Arzt</h3><p>Ohne Dolmetscher versteht sie die Erklärung nicht.</p></article>
+      <article class="card" data-step="3"><time>15:00 Uhr</time><h3>Vorstellungsgespräch</h3><p>Ein Dolmetscher kostet rund <b>85 € pro Stunde</b>. Und es gibt zu wenige.</p></article>
+    </div>
+    <p class="lead" data-step="4"><q>Dann schreib es doch auf.</q> Deutsch ist für viele Gehörlose wie eine Fremdsprache. <b>60 bis 80 %</b> tun sich mit dem Lesen schwer.</p>
+    <p class="src">Quellen: LAGeSo Berlin · Ärzteblatt · Bundeszentrale für politische Bildung</p>
+  </section>
+
+  <!-- Neu in Version 2 · Wie wir auf die Idee kamen -->
+  <section class="slide dark" id="idee" data-trans="rise">
+    <p class="eyebrow rise">Wie wir auf die Idee kamen</p>
+    <h2 class="h2 words">Alles begann mit einem Wort.</h2>
+    <div class="chain">
+      <div class="link" data-step="1"><small>Das Oberthema</small><b class="grad">Kommunikation</b><p>Darum geht es in allen Präsentationen.</p></div>
+      <div class="link" data-step="2"><small>Unsere Frage</small><b>Wer kann nicht einfach mitreden?</b></div>
+      <div class="link" data-step="3"><small>Unsere Entdeckung</small><b>Gehörlose Menschen</b><p>80.000 allein in Deutschland.</p></div>
+      <div class="link" data-step="4"><small>Unsere Aufgabe</small><b>Was würde ihnen im Alltag wirklich helfen?</b></div>
+    </div>
+  </section>
+
+  <!-- Neu in Version 2 · Leitfrage -->
+  <section class="slide dark" id="leitfrage" data-trans="zoom">
+    <p class="eyebrow rise">Unsere Leitfrage</p>
+    <p class="hq words">Wie kann <span class="grad">Technik</span> gehörlosen und hörenden Menschen helfen, im Alltag <span class="grad">ohne Dolmetscher</span> miteinander zu sprechen?</p>
+    <p class="lead" data-step="1">Die Antwort geben wir am Ende.</p>
+  </section>
+
+  <!-- Neu in Version 2 · Faktoren -->
+  <section class="slide dark" id="faktoren" data-trans="rise">
+    <p class="eyebrow rise">Was uns wichtig war</p>
+    <h2 class="h2 words">Fünf Dinge muss die Lösung können.</h2>
+    <div class="five">
+      <div class="fcard" data-step="1"><svg class="ic"><use href="#i-eye"/></svg><h3>Unauffällig</h3><p>Niemand soll angestarrt werden.</p></div>
+      <div class="fcard" data-step="2"><svg class="ic"><use href="#i-hand"/></svg><h3>Hände frei</h3><p>Gebärden brauchen beide Hände.</p></div>
+      <div class="fcard" data-step="3"><svg class="ic"><use href="#i-swap"/></svg><h3>Beide Richtungen</h3><p>Verstehen und verstanden werden.</p></div>
+      <div class="fcard" data-step="4"><svg class="ic"><use href="#i-sun"/></svg><h3>Alltagstauglich</h3><p>Den ganzen Tag. Auch ohne Internet.</p></div>
+      <div class="fcard" data-step="5"><svg class="ic"><use href="#i-euro"/></svg><h3>Bezahlbar</h3><p>Hilfe darf kein Luxus sein.</p></div>
+    </div>
+    <p class="h3 punch" data-step="6">Was <span class="grad">sieht, was du siehst</span>, und lässt beide Hände frei?</p>
+  </section>
+
+  <!-- Neu in Version 5 · Gibt es das nicht schon? -->
+  <section class="slide dark" id="schon" data-trans="zoom">
+    <h2 class="h2 words">Gibt es das nicht schon?</h2>
+    <div class="finder" data-step="1">
+      <div class="bar"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span class="qry"></span><i class="caret"></i><em class="hits">4 Treffer</em></div>
+      <div class="mkcards"><div class="mkcard" style="--i:0"><div class="mini" data-mini="1"></div><b>Untertitel-Brillen</b></div><div class="mkcard" style="--i:1"><div class="mini" data-mini="2"></div><b>Gebärden-Avatare</b></div><div class="mkcard" style="--i:2"><div class="mini" data-mini="3"></div><b>Dolmetscher per Video</b></div><div class="mkcard" style="--i:3"><div class="mini" data-mini="4"></div><b>Gebärden-Erkennung</b></div></div>
+    </div>
+  </section>
+
+  <!-- Neu in Version 5 · Was es schon gibt, 1 von 4 -->
+  <section class="slide dark mk" id="markt1" data-trans="rise">
+    <p class="eyebrow rise">Gibt es schon <span class="mkdots"><i class="on"></i><i></i><i></i><i></i></span></p>
+    <h2 class="h2 words">Untertitel-Brillen</h2>
+    <div class="scn" data-w="1680" data-h="520"></div>
+    <p class="mkline rise" style="--i:4">Was jemand sagt, erscheint als Text im Glas.</p>
+    <p class="mkcatch" data-step="1"><b>Aber</b>Gebärden verstehen sie nicht.</p>
+    <p class="src">Beispiele: XRAI AR2, AirCaps, Meta Ray-Ban Display</p>
+  </section>
+
+  <!-- Neu in Version 5 · Was es schon gibt, 2 von 4 -->
+  <section class="slide dark mk" id="markt2" data-trans="rise">
+    <p class="eyebrow rise">Gibt es schon <span class="mkdots"><i></i><i class="on"></i><i></i><i></i></span></p>
+    <h2 class="h2 words">Gebärden-Avatare</h2>
+    <div class="scn" data-w="1680" data-h="520"></div>
+    <p class="mkline rise" style="--i:4">Eine Figur übersetzt Webseiten in Gebärdensprache.</p>
+    <p class="mkcatch" data-step="1"><b>Aber</b>Nur in eine Richtung. Kein Gespräch.</p>
+    <p class="src">Beispiele: Avatare auf den Webseiten von rund 50 Kommunen, App Hand Talk</p>
+  </section>
+
+  <!-- Neu in Version 5 · Was es schon gibt, 3 von 4 -->
+  <section class="slide dark mk" id="markt3" data-trans="rise">
+    <p class="eyebrow rise">Gibt es schon <span class="mkdots"><i></i><i></i><i class="on"></i><i></i></span></p>
+    <h2 class="h2 words">Dolmetscher per Video</h2>
+    <div class="scn" data-w="1680" data-h="520"></div>
+    <p class="mkline rise" style="--i:4">Ein echter Mensch übersetzt am Bildschirm.</p>
+    <p class="mkcatch" data-step="1"><b>Aber</b>Gedacht fürs Telefonieren.</p>
+    <p class="src">Beispiel: Tess Relay-Dienste, 14 Cent pro Minute</p>
+  </section>
+
+  <!-- Neu in Version 5 · Was es schon gibt, 4 von 4 -->
+  <section class="slide dark mk" id="markt4" data-trans="rise">
+    <p class="eyebrow rise">Gibt es schon <span class="mkdots"><i></i><i></i><i></i><i class="on"></i></span></p>
+    <h2 class="h2 words">Gebärden-Erkennung</h2>
+    <div class="scn" data-w="1680" data-h="520"></div>
+    <p class="mkline rise" style="--i:4">Das Handy erkennt Gebärden und schreibt den Text.</p>
+    <p class="mkcatch" data-step="1"><b>Aber</b>Bisher nur auf Englisch. Und nur in eine Richtung.</p>
+    <p class="src">Beispiel: Google auf dem Pixel 11, seit August 2026</p>
+  </section>
+
+  <!-- Neu in Version 5 · Fazit -->
+  <section class="slide dark" id="fazit" data-trans="fade">
+    <div class="fzhead" data-hide="1"><p class="eyebrow rise">Unser Fazit</p><h2 class="h2 words">Jede löst ein Stück.</h2></div>
+    <div class="mkcards verdicts" data-dim="1"><div class="mkcard rise" style="--i:4"><div class="mini" data-mini="1"></div><b>Untertitel-Brillen</b><span class="verdict pop" style="--i:0">keine Gebärden</span></div><div class="mkcard rise" style="--i:5"><div class="mini" data-mini="2"></div><b>Gebärden-Avatare</b><span class="verdict pop" style="--i:1">nur eine Richtung</span></div><div class="mkcard rise" style="--i:6"><div class="mini" data-mini="3"></div><b>Dolmetscher per Video</b><span class="verdict pop" style="--i:2">nur fürs Telefon</span></div><div class="mkcard rise" style="--i:7"><div class="mini" data-mini="4"></div><b>Gebärden-Erkennung</b><span class="verdict pop" style="--i:3">nur Englisch</span></div></div>
+    <p class="h1 mkbig" data-step="1"><span class="grad">Keine kann das<br>ganze Gespräch.</span></p>
+  </section>
+
+  <!-- 5 · Wende -->
+  <section class="slide dark" id="wende" data-trans="fade">
+    <p class="h1 words" data-hide="1">Zwei Welten.<br>Keine gemeinsame Sprache.</p>
+    <p class="h0 grad" data-step="1">Bis jetzt.</p>
+  </section>
+
+  <!-- 6 · Skizze wird iSign Glass -->
+  <section class="slide paper sketchslide" id="reveal" data-trans="iris" data-sketch="glass" data-draw="6200">
+    <div class="studio"></div>
+    <p class="sk-label">Skizze 01<span>Die erste Idee</span></p>
+    <div class="ptitle" data-step="1"><h1 class="h1">iSign Glass</h1><p class="lead">Hear what hands say.</p></div>
+    <div class="pstage float" data-wipe="x" data-w0="15" data-w1="88">
+      <div class="pshadow"></div>
+      <canvas class="sk" width="1408" height="768"></canvas>
+      <img class="real" src="img/glass.webp" alt="iSign Glass">
+      <div class="scan"></div>
+      <div class="pencil"></div>
+    </div>
+    <p class="lead tag" data-step="2">Die Brille, die Gebärden <b>sieht</b>, <b>versteht</b> und <b>ausspricht</b>.</p>
+  </section>
+
+  <!-- Neu in Version 2 · Rundumsicht in 3D -->
+  <section class="slide light" id="rundum" data-trans="fade">
+    <div class="rtitle"><p class="eyebrow rise">iSign Glass in 3D</p><h2 class="h2 words">Von allen Seiten.</h2></div>
+    <canvas class="turn" width="1280" height="640"></canvas>
+    <video class="turn" muted playsinline preload="auto" poster="img/turn-poster.jpg" data-src="img/turn.mp4" width="1600" height="800"></video>
+    <div class="dial"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"/><circle class="arc" cx="50" cy="50" r="42"/></svg><b>360°</b></div>
+  </section>
+
+  <!-- 7 · Prinzip -->
+  <section class="slide light" id="prinzip" data-trans="rise">
+    <p class="eyebrow rise">Das Prinzip</p>
+    <h2 class="h2 words">Ein Gespräch. <span class="grad">Zwei Richtungen.</span></h2>
+    <div class="lanes">
+      <div class="lane l1" data-step="1">
+        <p class="tagline">Richtung 1 · Aus Gebärden wird Stimme</p>
+        <div class="node"><svg class="ic"><use href="#i-hand"/></svg><b>Mia gebärdet</b></div>
+        <div class="flow"><span>Kameras + Sensoren</span><i></i></div>
+        <div class="node hub"><img src="img/glass_crop.webp" alt=""><b>iSign Glass</b><small>Die KI übersetzt</small></div>
+        <div class="flow"><span>Lautsprecher</span><i></i></div>
+        <div class="node"><svg class="ic"><use href="#i-ear"/></svg><b>Das Gegenüber hört</b></div>
+      </div>
+      <div class="lane l2" data-step="2">
+        <p class="tagline">Richtung 2 · Aus Stimme werden Gebärden</p>
+        <div class="node"><svg class="ic"><use href="#i-watch"/></svg><b>Mia sieht Gebärden</b></div>
+        <div class="flow"><span>iSign Watch</span><i></i></div>
+        <div class="node hub"><img src="img/glass_crop.webp" alt=""><b>iSign Glass</b><small>Die KI übersetzt</small></div>
+        <div class="flow"><span>Mikrofone</span><i></i></div>
+        <div class="node"><svg class="ic"><use href="#i-voice"/></svg><b>Das Gegenüber spricht</b></div>
+      </div>
+    </div>
+    <p class="h3 punch" data-step="3">In Echtzeit. Ohne Handy. <span class="grad">Ohne Dolmetscher.</span></p>
+  </section>
+
+  <!-- 8 · Aufbau -->
+  <section class="slide light" id="aufbau" data-trans="fade">
+    <div class="pstage">
+      <div class="pshadow"></div>
+      <img class="real" src="img/glass.webp" alt="">
+      <div class="spot hot" data-step="1" style="--x:268;--y:318"></div>
+      <div class="spot hot" data-step="1" style="--x:848;--y:283"></div>
+      <div class="spot hotbar" data-step="2" style="--x:306;--y:511;--w:114"></div>
+      <div class="spot hotbar" data-step="2" style="--x:626;--y:516;--w:166"></div>
+      <div class="spot hot" data-step="3" style="--x:452;--y:354"></div>
+      <div class="spot hot" data-step="3" style="--x:528;--y:372"></div>
+      <div class="spot hot" data-step="4" style="--x:392;--y:341"></div>
+      <div class="spot hot" data-step="5" style="--x:655;--y:412"></div>
+      <div class="spot hotarm" data-step="6"></div>
+    </div>
+    <div class="featcol">
+      <p class="eyebrow rise">Der Aufbau</p>
+      <h2 class="h2 words">Alles drin.<br>Nichts zu sehen.</h2>
+      <ul class="feats">
+        <li data-step="1"><svg class="ic"><use href="#i-cam"/></svg><div><h3>2 Kameras</h3><p>sehen Hände, Finger und Mimik.</p></div></li>
+        <li data-step="2"><svg class="ic"><use href="#i-sensor"/></svg><div><h3>Sensorleiste</h3><p>misst die Tiefe. Auch im Dunkeln.</p></div></li>
+        <li data-step="3"><svg class="ic"><use href="#i-mic"/></svg><div><h3>4 Mikrofone</h3><p>hören das Gegenüber, nicht den Lärm.</p></div></li>
+        <li data-step="4"><svg class="ic"><use href="#i-speaker"/></svg><div><h3>Lautsprecher</h3><p>spricht mit natürlicher Stimme.</p></div></li>
+        <li data-step="5"><svg class="ic"><use href="#i-chip"/></svg><div><h3>KI-Chip</h3><p>übersetzt in der Brille. Ohne Internet.</p></div></li>
+        <li data-step="6"><svg class="ic"><use href="#i-batt"/></svg><div><h3>Akku-Bügel</h3><p>magnetisch. In Sekunden getauscht.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 · Akku -->
+  <section class="slide paper sketchslide" id="akku" data-trans="fade" data-sketch="akku" data-draw="4200">
+    <div class="studio"></div>
+    <p class="sk-label">Skizze 02<span>Der Akku im Bügel</span></p>
+    <div class="ptitle" data-step="1"><h1 class="h1">Click. Swap. Go.</h1><p class="lead">Der rechte Bügel ist der Akku. Leer? Einfach tauschen.</p></div>
+    <div class="pstage" data-wipe="x" data-w0="15" data-w1="92">
+      <div class="pshadow"></div>
+      <canvas class="sk" width="1408" height="768"></canvas>
+      <div class="real">
+        <img src="img/akku_frame.webp" alt="">
+        <div class="glow"></div>
+        <img class="arm" src="img/akku_arm.webp" alt="">
+        <div class="snap"></div>
+        <div class="pill"><i></i>100 %</div>
+      </div>
+      <div class="scan"></div>
+      <div class="pencil"></div>
+    </div>
+    <div class="facts">
+      <div class="fact" data-step="3" style="--i:0"><b>3 Sek.</b><span>dauert der Wechsel</span></div>
+      <div class="fact" data-step="3" style="--i:1"><b>6 Std.</b><span>hält ein Akku-Bügel</span></div>
+      <div class="fact" data-step="3" style="--i:2"><b>2 Ersatzbügel</b><span>laden im Etui</span></div>
+    </div>
+  </section>
+
+  <!-- 10 · Watch -->
+  <section class="slide paper sketchslide" id="watch" data-trans="fade" data-sketch="watch" data-draw="4200">
+    <div class="studio"></div>
+    <p class="sk-label">Skizze 03<span>Die Uhr dazu</span></p>
+    <div class="ptitle" data-step="1"><h1 class="h1">iSign Watch</h1><p class="lead">Every word. In your language.</p></div>
+    <div class="pstage float" data-wipe="y" data-w0="12" data-w1="91">
+      <div class="pshadow"></div>
+      <canvas class="sk" width="1408" height="768"></canvas>
+      <img class="real" src="img/watch.webp" alt="iSign Watch">
+      <div class="scan"></div>
+      <div class="pencil"></div>
+    </div>
+    <ul class="feats">
+      <li data-step="2" style="--i:0"><svg class="ic"><use href="#i-hand"/></svg><div><h3>Avatar in Gebärdensprache</h3><p>zeigt, was andere sagen.</p></div></li>
+      <li data-step="2" style="--i:1"><svg class="ic"><use href="#i-cc"/></svg><div><h3>Untertitel</h3><p>für alle, die lieber mitlesen.</p></div></li>
+      <li data-step="2" style="--i:2"><svg class="ic"><use href="#i-vib"/></svg><div><h3>Vibration</h3><p>wenn dich jemand anspricht.</p></div></li>
+      <li data-step="2" style="--i:3"><svg class="ic"><use href="#i-bell"/></svg><div><h3>Geräusch-Alarm</h3><p>bei Türklingel, Hupe oder Feueralarm.</p></div></li>
+    </ul>
+  </section>
+
+  <!-- 11 · Demo -->
+  <section class="slide light" id="demo" data-trans="rise">
+    <p class="eyebrow rise">Mia beim Bäcker</p>
+    <h2 class="h2 words">So klingt das mit iSign.</h2>
+    <div class="scene">
+      <div class="who l rise" style="--i:2">
+        <svg class="ic face"><use href="#i-person"/></svg><b>Mia</b><span>gebärdet</span>
+        <div class="dev"><img src="img/glass_crop.webp" alt=""><svg class="ic waves"><use href="#i-speaker"/></svg></div>
+        <div class="miniwatch">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="15" fill="#6aa8ff"/><path d="M22 98c0-21 12-35 28-35s28 14 28 35z" fill="#3f7fe6"/><g class="hl"><circle cx="24" cy="60" r="9" fill="#a9ccff"/></g><g class="hr"><circle cx="76" cy="60" r="9" fill="#a9ccff"/></g></svg>
+          <em>Mit Hafermilch?</em>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="msg a fx-left" data-step="1"><span class="tag"><svg class="ic"><use href="#i-speaker"/></svg>iSign Glass spricht</span><p>„Einen Cappuccino, bitte.“</p></div>
+        <div class="msg b fx-right" data-step="2"><span class="tag">Verkäuferin</span><p>„Gern! Mit Hafermilch?“</p><small>Die Watch gebärdet die Frage für Mia.</small></div>
+        <div class="msg a fx-left" data-step="3"><span class="tag"><svg class="ic"><use href="#i-speaker"/></svg>iSign Glass spricht</span><p>„Ja, gern. Danke!“</p></div>
+      </div>
+      <div class="who r rise" style="--i:3">
+        <svg class="ic face"><use href="#i-person"/></svg><b>Verkäuferin</b><span>spricht</span>
+      </div>
+    </div>
+    <p class="h3 punch" data-step="4">Kein Zettel. Kein Dolmetscher. <span class="grad">Einfach ein Gespräch.</span></p>
+  </section>
+
+  <!-- Neu in Version 2 · Entstehung -->
+  <section class="slide light" id="entstehung" data-trans="rise">
+    <p class="eyebrow rise">Die Entstehung</p>
+    <h2 class="h2 words">Vom Wort zum Produkt.</h2>
+    <div class="making">
+      <figure class="rise" style="--i:3"><div class="pic word"><span class="grad">Kommunikation</span></div><figcaption><b>1 · Die Idee</b>Thema, Recherche und Leitfrage</figcaption></figure>
+      <figure class="rise" style="--i:6"><div class="pic paperbg"><img src="img/sketch_glass.webp" alt=""></div><figcaption><b>2 · Die Skizzen</b>Brille, Akku und Uhr auf Papier</figcaption></figure>
+      <figure class="rise" style="--i:9"><div class="pic"><img src="img/glass.webp" alt=""></div><figcaption><b>3 · Der Entwurf</b>Aus den Skizzen werden Produktbilder</figcaption></figure>
+      <figure class="rise" style="--i:12"><div class="pic d3"><img src="img/turn-thumb.webp" alt=""></div><figcaption><b>4 · Das 3D-Modell</b>Die Brille zum Drehen</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 12 · Alltagstest -->
+  <section class="slide light" id="test" data-trans="rise">
+    <p class="eyebrow rise">Der Alltagstest</p>
+    <h2 class="h2 words">Und was, wenn …?</h2>
+    <div class="qgrid">
+      <div class="q" data-step="1" style="--i:0"><svg class="ic"><use href="#i-batt"/></svg><h3>Akku leer?</h3><p>Bügel tauschen. <b>3 Sekunden.</b></p></div>
+      <div class="q" data-step="1" style="--i:1"><svg class="ic"><use href="#i-nonet"/></svg><h3>Kein Internet?</h3><p>Die KI läuft <b>in der Brille</b>.</p></div>
+      <div class="q" data-step="1" style="--i:2"><svg class="ic"><use href="#i-drop"/></svg><h3>Regen?</h3><p><b>Wasserdicht</b> nach IP67.</p></div>
+      <div class="q" data-step="2" style="--i:0"><svg class="ic"><use href="#i-noise"/></svg><h3>Zu laut?</h3><p>Die Mikrofone <b>filtern Lärm</b> heraus.</p></div>
+      <div class="q" data-step="2" style="--i:1"><svg class="ic"><use href="#i-moon"/></svg><h3>Zu dunkel?</h3><p>Die Sensorleiste sieht mit <b>Infrarot</b>.</p></div>
+      <div class="q" data-step="2" style="--i:2"><svg class="ic"><use href="#i-shield"/></svg><h3>Datenschutz?</h3><p><b>Licht an</b>, wenn die Kamera läuft. Nichts wird gespeichert.</p></div>
+    </div>
+  </section>
+
+  <!-- Neu in Version 5 · Und iSign? -->
+  <section class="slide light" id="vergleich" data-trans="rise">
+    <p class="eyebrow rise">Der Vergleich</p>
+    <h2 class="h2 words">Und iSign?</h2>
+    <div class="duo rise" style="--i:3"><img class="g" src="img/glass_crop.webp" alt="iSign Glass"><img class="w" src="img/watch_crop.webp" alt="iSign Watch"></div>
+    <div class="flips rise" style="--i:5">
+      <div class="flip f1"><div class="in"><div class="face a"><small>Untertitel-Brillen</small><b>keine Gebärden</b></div><div class="face b"><i class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><b>Versteht Gebärden</b><span>die Brille</span></div></div></div>
+      <div class="flip f2"><div class="in"><div class="face a"><small>Gebärden-Avatare</small><b>nur eine Richtung</b></div><div class="face b"><i class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><b>Beide Richtungen</b><span>die Brille versteht, die Uhr zeigt</span></div></div></div>
+      <div class="flip f3"><div class="in"><div class="face a"><small>Dolmetscher per Video</small><b>nur fürs Telefon</b></div><div class="face b"><i class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><b>Im direkten Gespräch</b><span>die Hände bleiben frei</span></div></div></div>
+      <div class="flip f4"><div class="in"><div class="face a"><small>Gebärden-Erkennung</small><b>nur Englisch</b></div><div class="face b"><i class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><b>Deutsche Gebärdensprache</b><span>von Anfang an</span></div></div></div>
+    </div>
+    <p class="lead mknote" data-step="5">Die anderen gibt es schon zu kaufen. <b>iSign ist noch ein Konzept.</b></p>
+  </section>
+
+  <!-- 13 · Preis -->
+  <section class="slide light" id="preis" data-trans="rise">
+    <p class="eyebrow rise">Der Preis</p>
+    <h2 class="h2 words">Was kostet ein Gespräch?</h2>
+    <div class="pricegrid">
+      <div class="pbox fx-left" data-step="1"><div class="big">85<small>€</small></div><p>kostet ein Gebärdensprach&shy;dolmetscher.<br><b>Pro Stunde.</b></p></div>
+      <div class="pbox fx-right" data-step="2">
+        <div class="pline"><span>iSign Glass</span><b>899 €</b></div>
+        <div class="pline"><span>iSign Watch</span><b>299 €</b></div>
+        <div class="pline total"><span>Im Set</span><b class="grad">1.099 €</b></div>
+      </div>
+    </div>
+    <p class="h3 punch" data-step="3">So viel wie <b>13 Stunden</b> Dolmetscher. Nur dass iSign jeden Tag dabei ist.</p>
+    <p class="src">Quelle: LAGeSo Berlin, Stundensätze für Gebärdensprachdolmetschende</p>
+  </section>
+
+  <!-- 14 · Krankenkasse -->
+  <section class="slide light" id="kasse" data-trans="rise">
+    <p class="eyebrow rise">Unser Plan</p>
+    <h2 class="h2 words">Die <span class="grad">Krankenkasse</span> zahlt.</h2>
+    <div class="path">
+      <div class="stepc" data-step="1"><div class="n">1</div><small>Heute</small><h3>Hörgeräte zahlt die Kasse</h3><p>Sie gelten als Hilfsmittel.</p></div>
+      <div class="stepc" data-step="2"><div class="n">2</div><small>Unser Antrag</small><h3>Aufnahme ins Hilfsmittel&shy;verzeichnis</h3><p>Der Hersteller beantragt sie beim GKV-Spitzenverband.</p></div>
+      <div class="stepc" data-step="3"><div class="n">3</div><small>Das Ziel</small><h3>iSign auf Rezept</h3><p>Die Ärztin verordnet. Die Kasse zahlt.</p></div>
+    </div>
+    <div class="goal fx-scale" data-step="3" style="transition-delay:.5s">
+      <span class="was">1.099 €</span><svg class="ic ar"><use href="#i-arrow"/></svg><span class="new grad">10 €</span>
+      <p>Betroffene zahlen nur die gesetzliche Zuzahlung. Aktuell höchstens 10 Euro.</p>
+    </div>
+    <p class="src">Quellen: G-BA · GKV-Spitzenverband · Bundesgesundheitsministerium</p>
+  </section>
+
+  <!-- Neu in Version 2 · Vermarktung -->
+  <section class="slide light" id="marketing" data-trans="rise">
+    <p class="eyebrow rise">Die Vermarktung</p>
+    <h2 class="h2 words">Wie verkauft man iSign?</h2>
+    <div class="targets" data-step="1"><span class="lbl">Für wen?</span><span class="chip">Gehörlose Menschen</span><span class="chip">Ihre Familien</span><span class="chip">Schulen, Praxen und Behörden</span></div>
+    <div class="mix">
+      <div class="mcard" data-step="2" style="--i:0"><svg class="ic"><use href="#i-box"/></svg><small>Produkt</small><h3>Brille und Uhr</h3><p>Unauffällig und alltagstauglich.</p></div>
+      <div class="mcard" data-step="2" style="--i:1"><svg class="ic"><use href="#i-euro"/></svg><small>Preis</small><h3>1.099 € im Set</h3><p>Das Ziel: Die Krankenkasse zahlt.</p></div>
+      <div class="mcard" data-step="3"><svg class="ic"><use href="#i-shop"/></svg><small>Vertrieb</small><h3>Anprobieren vor Ort</h3><p>Online und beim Hörakustiker. Davon gibt es über <b>7.500 Geschäfte</b>.</p></div>
+      <div class="mcard" data-step="4"><svg class="ic"><use href="#i-mega"/></svg><small>Werbung</small><h3>Mit Gehörlosen, nicht über sie</h3><p>Videos in Gebärdensprache. Gehörlose als Gesichter der Marke.</p></div>
+    </div>
+    <p class="src">Quelle: Akademie für Hörakustik, Faktenblatt Hörakustik 2026</p>
+  </section>
+
+  <!-- Neu in Version 2 · Markteinführung -->
+  <section class="slide light" id="launch" data-trans="rise">
+    <p class="eyebrow rise">Die Markteinführung</p>
+    <h2 class="h2 words">In vier Schritten auf den Markt.</h2>
+    <div class="path p4">
+      <div class="stepc" data-step="1"><div class="n">1</div><small>Testphase</small><h3>100 Testerinnen und Tester</h3><p>Gehörlose prüfen iSign im Alltag. Gemeinsam mit den Gehörlosenverbänden.</p></div>
+      <div class="stepc" data-step="2"><div class="n">2</div><small>Marktstart</small><h3>23. September</h3><p>Am Internationalen Tag der Gebärdensprachen. Zuerst in Deutschland.</p></div>
+      <div class="stepc" data-step="3"><div class="n">3</div><small>Krankenkasse</small><h3>iSign auf Rezept</h3><p>Aufnahme ins Hilfsmittelverzeichnis.</p></div>
+      <div class="stepc" data-step="4"><div class="n">4</div><small>Wachstum</small><h3>Europa und die Welt</h3><p>Neue Gebärdensprachen kommen per Update.</p></div>
+    </div>
+    <p class="src">Quelle: Vereinte Nationen, Internationaler Tag der Gebärdensprachen</p>
+  </section>
+
+  <!-- 15 · Vision -->
+  <section class="slide dark" id="vision" data-trans="zoom">
+    <div class="bignum grad"><span class="count" data-to="70" data-dur="1800">0</span><small>Mio.</small></div>
+    <p class="lead rise" style="--i:3">gehörlose Menschen weltweit. Über 300 Gebärdensprachen.</p>
+    <div class="chips" data-step="1"></div>
+    <p class="lead l2" data-step="1" style="transition-delay:1.1s">iSign startet mit <b>DGS</b>. Jede weitere Sprache kommt per Update.</p>
+    <p class="src">Quelle: Bundeszentrale für politische Bildung</p>
+  </section>
+
+  <!-- Neu in Version 2 · Antwort auf die Leitfrage -->
+  <section class="slide dark" id="antwort" data-trans="fade">
+    <p class="eyebrow rise">Unsere Leitfrage</p>
+    <p class="qline words" data-dim="1">Wie kann Technik gehörlosen und hörenden Menschen helfen, im Alltag ohne Dolmetscher miteinander zu sprechen?</p>
+    <p class="h2 a" data-step="1">Indem sie <span class="grad">übersetzt</span>. In beide Richtungen.</p>
+    <div class="three">
+      <div data-step="2" style="--i:0"><svg class="ic"><use href="#i-speaker"/></svg><b>Die Brille</b><span>macht Gebärden hörbar.</span></div>
+      <div data-step="2" style="--i:1"><svg class="ic"><use href="#i-watch"/></svg><b>Die Uhr</b><span>macht Sprache sichtbar.</span></div>
+      <div data-step="2" style="--i:2"><svg class="ic"><use href="#i-shield"/></svg><b>Die Kasse</b><span>macht es bezahlbar.</span></div>
+    </div>
+    <p class="lead" data-step="3">Noch ist iSign eine Idee. Aber die Technik dafür entsteht gerade.</p>
+  </section>
+
+  <!-- 16 · Schluss -->
+  <section class="slide dark" id="schluss" data-trans="fade">
+    <canvas class="wave" width="3000" height="600"></canvas>
+    <div class="texts">
+      <p class="h2 words" data-hide="1">Am Anfang war da nur Stille.</p>
+      <p class="h2 words" data-step="1" data-hide="2">Mit iSign wird aus Stille<br><span class="grad">ein Gespräch.</span></p>
+      <div class="lock" data-step="2"><p class="h0 grad">iSign</p><p class="lead">Hear what hands say.</p><p class="thx">Vielen Dank. Wir freuen uns auf eure Fragen.</p></div>
+    </div>
+  </section>
+
+  <!-- 17 · Quellen -->
+  <section class="slide light" id="quellen" data-trans="fade">
+    <p class="eyebrow">Quellen</p>
+    <h2 class="h2">Woher unsere Zahlen kommen</h2>
+    <ol>
+      <li><b>Deutscher Gehörlosen-Bund e. V.</b> Rund 80.000 gehörlose Menschen in Deutschland (Stellungnahme zur Schwerbehindertenstatistik, 2019).</li>
+      <li><b>Planet Wissen.</b> Gehörlosigkeit. Im Schnitt werden täglich zwei gehörlose Kinder geboren.</li>
+      <li><b>Universität zu Köln, Projekt IDeALL.</b> Mehr als 90 % der Kinder mit Hörbehinderung haben hörende Eltern.</li>
+      <li><b>Berliner Zeitung.</b> Die meisten hörenden Eltern beherrschen keine Gebärdensprache.</li>
+      <li><b>Bundeszentrale für politische Bildung.</b> Internationaler Tag der Gebärdensprachen. 70 Millionen Gehörlose weltweit, über 300 Gebärdensprachen, 60 bis 80 % mit Leseproblemen.</li>
+      <li><b>LAGeSo Berlin, Inklusionsamt.</b> Stundensätze für Gebärdensprachdolmetschende: 85 € pro Einsatzstunde.</li>
+      <li><b>Deutsches Ärzteblatt.</b> Heike Heubach, erste gehörlose Bundestagsabgeordnete, beklagt den Mangel an Dolmetschern.</li>
+      <li><b>Gemeinsamer Bundesausschuss (G-BA).</b> Hilfsmittel. Hörhilfen zählen dazu. Hersteller beantragen die Aufnahme ins Hilfsmittelverzeichnis beim GKV-Spitzenverband.</li>
+      <li><b>Bundesgesundheitsministerium.</b> Zuzahlung bei Hilfsmitteln: 10 %, mindestens 5 € und höchstens 10 € (Stand 2026).</li>
+      <li><b>deutschland.de.</b> Deutsche Gebärdensprache: mindestens 200.000 Nutzerinnen und Nutzer, seit 2002 anerkannt.</li>
+      <li><b>wissenschaft.de (2026).</b> Forschende übersetzen Gebärdensprache mit KI-Ringen in Echtzeit.</li>
+      <li><b>Akademie für Hörakustik (2026).</b> Faktenblatt Hörakustik: über 7.500 Fachgeschäfte in Deutschland.</li>
+      <li><b>Vereinte Nationen.</b> Internationaler Tag der Gebärdensprachen am 23. September.</li>
+    </ol>
+    <p class="fine">iSign ist eine Konzeptstudie für eine Präsentationsprüfung. Das Produkt, seine technischen Daten, die Preise und die Person Mia sind ausgedacht. Die Zahlen zur Lage gehörloser Menschen stammen aus den genannten Quellen. Produktbilder, Skizzen, 3D-Modell und diese Präsentation sind mit KI-Werkzeugen entstanden.</p>
+  </section>
+
+  <!-- Neu in Version 3 · Quellen zum Marktvergleich -->
+  <section class="slide light" id="quellen2" data-trans="fade">
+    <p class="eyebrow">Quellen</p>
+    <h2 class="h2">Woher der Marktvergleich kommt</h2>
+    <ol>
+      <li><b>Hearing Tracker (2026).</b> Testbericht zu Untertitel-Brillen wie XRAI AR2, AirCaps und Meta Ray-Ban Display. Preise von 499 bis 5.000 Dollar.</li>
+      <li><b>Meta.</b> Hilfeseite zur Ray-Ban Display. Live-Untertitel gibt es bisher nur auf Englisch.</li>
+      <li><b>Business Punk (2025).</b> Die Kölner Firma alangu übersetzt Behörden-Webseiten mit Avataren in DGS. Rund 50 Kommunen machen mit.</li>
+      <li><b>Hand Talk.</b> Die App übersetzt Text in die amerikanische und die brasilianische Gebärdensprache.</li>
+      <li><b>Tess Relay-Dienste.</b> Dolmetschende stellen per Video eine Telefonverbindung her. Nach 40 Freiminuten kostet das 0,14 € pro Minute.</li>
+      <li><b>Bundesnetzagentur.</b> Der Vermittlungsdienst läuft als Videoverbindung über PC, Smartphone oder Tablet.</li>
+      <li><b>Google DeepMind (2026).</b> Gebärden zu Text in Gboard und Live Transcribe auf dem Pixel 11. Bisher nur ASL zu Englisch.</li>
+      <li><b>MindTecStore.</b> BrightSign-Handschuh für 3.699 €. Er sitzt an einer Hand und lernt die Gebärden der Nutzerin oder des Nutzers.</li>
+    </ol>
+    <p class="fine">Was den Lösungen fehlt, ist unsere eigene Einschätzung auf Grundlage dieser Quellen. Alle Angaben haben den Stand Dezember 2026. Die genauen Adressen stehen im Quellenverzeichnis.</p>
+  </section>
+
+</div>
+</div>
+
+<div id="hud"><i></i></div>
+<div id="notes" aria-live="polite"></div>
+<div id="toast"></div>
+
+<script src="data/strokes.js"></script>
+<script src="data/script.js"></script>
+<script src="scenes.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
