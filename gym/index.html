@@ -170,6 +170,17 @@ body.sheet #sheet{transform:none;visibility:visible;transition-delay:0s}
 .welcome{min-height:calc(100dvh - var(--sat) - var(--sab) - 60px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10px}
 .welcome h1{font-size:64px;letter-spacing:-.04em}
 .welcome .lead{font-size:20px;color:var(--dim);margin:6px 0 34px;max-width:17em}
+.lock{min-height:calc(100dvh - var(--sat) - var(--sab) - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lock h1{font-size:40px}
+.dots{display:flex;gap:16px;margin:26px 0 30px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+.dots i.f{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.6)}
+.dots.bad{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,78px);gap:16px 22px;margin-bottom:18px}
+.pad button{width:78px;height:78px;border-radius:50%;font-size:32px;font-weight:300;background:var(--glass2);border:1px solid var(--line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:background .12s}
+.pad button:active{background:rgba(255,255,255,.45)}
+.pad button.x{background:none;border:0;box-shadow:none;font-size:16px;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none}
 .empty{color:var(--dim);font-size:15px;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -197,7 +208,8 @@ const loadPhotos=async()=>{try{P=(await tx('readonly',s=>s.getAll())).sort((a,b)
 const M=[['brust','Brust'],['schultern','Schultern'],['bizeps','Bizeps'],['trizeps','Trizeps'],['unterarme','Unterarme'],['bauch','Bauch'],['ruecken','Oberer Rücken'],['lat','Lat'],['unterer','Unterer Rücken'],['po','Po'],['quads','Oberschenkel'],['beuger','Beinbeuger'],['waden','Waden'],['cardio','Cardio']];
 const L=Object.fromEntries(M);
 let ui={rest:0,tab:'heute',side:'front',month:null,pmonth:null,cmpA:null,cmpB:null};
-let draft=null;
+let draft=null,unlocked=false,pinBuf='',hiddenAt=0;
+const hashPin=async(pin,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let geo={state:'idle',dist:null,inside:false};
 
 /* ---------- Helfer ---------- */
@@ -415,18 +427,38 @@ function vProfil(){
     ${S.routines.length?S.routines.map(r=>`<button class="item" data-act="editR" data-id="${r.id}"><span class="grow"><p class="t">${esc(r.name)}</p><p class="a">${areaText(r.areas)}</p></span><span class="chev">›</span></button>`).join(''):'<p class="empty" style="margin-bottom:14px">Speichere, was du oft zusammen trainierst. Im Training reicht dann ein Tipp.</p>'}
     <button class="btn ghost" data-act="addR" style="margin-top:10px">Routine anlegen</button>
   </section>
+  <button class="btn ghost" data-act="pinNew" style="margin-bottom:14px">Zahlenpasswort ändern</button>
   <p class="sub center" style="padding:6px 20px">Alles wird nur auf diesem Handy gespeichert, auch deine Fotos.</p>
   <div class="center"><button class="link danger" data-act="wipe">Alle Daten löschen</button></div>`;
 }
 function vWelcome(){
-  return `<div class="welcome"><h1>Form</h1><p class="lead">Deine Zeit im Gym, deine Bereiche, dein Fortschritt in Bildern.</p>
-  <label class="f"><span>Wie heißt du?</span><input class="in" id="firstName" autocomplete="given-name" enterkeyhint="go" placeholder="Dein Name"></label>
-  <button class="btn" data-act="begin">Los geht's</button></div>`;
+  const first=!S.name;
+  return `<div class="welcome"><h1>${first?'Form':'Zahlenpasswort'}</h1><p class="lead">${first?'Deine Zeit im Gym, deine Bereiche, dein Fortschritt in Bildern.':'Hallo, '+esc(S.name)+'. Lege ein Zahlenpasswort fest, mit dem du die App ab jetzt öffnest.'}</p>
+  ${first?'<label class="f"><span>Wie heißt du?</span><input class="in" id="firstName" autocomplete="given-name" enterkeyhint="next" placeholder="Dein Name"></label>':''}
+  <div class="two"><label class="f"><span>Zahlenpasswort</span><input class="in" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="4 bis 8 Ziffern"></label>
+  <label class="f"><span>Wiederholen</span><input class="in" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label></div>
+  <button class="btn" data-act="begin">${first?"Los geht's":'Speichern'}</button>
+  ${ui.setPin&&S.pin?'<div class="center"><button class="link" data-act="pinCancel">Abbrechen</button></div>':''}</div>`;
+}
+function vLock(){
+  return `<div class="lock"><p class="sub" style="font-size:16px">Gib dein Zahlenpasswort ein</p><h1>Hallo, ${esc(S.name)}</h1>
+  <div class="dots" id="dots">${Array.from({length:S.pin.len},(_,i)=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}</div>
+  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="key" data-k="${n}">${n}</button>`).join('')}<span></span><button data-act="key" data-k="0">0</button><button class="x" data-act="key" data-k="del" aria-label="Ziffer löschen">Löschen</button></div>
+  <button class="link" data-act="wipe">Passwort vergessen</button></div>`;
+}
+async function pressKey(k){
+  if(k==='del') pinBuf=pinBuf.slice(0,-1); else if(pinBuf.length<S.pin.len) pinBuf+=k;
+  const d=$('#dots');if(d)[...d.children].forEach((el,i)=>el.classList.toggle('f',i<pinBuf.length));
+  if(pinBuf.length<S.pin.len) return;
+  const ok=await hashPin(pinBuf,S.pin.salt)===S.pin.hash;pinBuf='';
+  if(ok){unlocked=true;render();watch()}
+  else if(d){d.classList.add('bad');setTimeout(()=>{d.classList.remove('bad');[...d.children].forEach(el=>el.classList.remove('f'))},400)}
 }
 const TABS=[['heute','Heute','<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>'],['verlauf','Verlauf','<rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>'],['fotos','Fotos','<rect x="3.5" y="6.5" width="17" height="13" rx="3.5"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6.5l1.2-2.5h3.6L15 6.5"/>'],['profil','Profil','<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.2 7.5-5.2s6.3 1.6 7.5 5.2"/>']];
 function render(){
   const nav=$('#nav');
-  if(!S.name){nav.hidden=true;$('#app').innerHTML=vWelcome();return}
+  if(!S.name||!S.pin||ui.setPin){nav.hidden=true;$('#app').innerHTML=vWelcome();return}
+  if(!unlocked){nav.hidden=true;$('#app').innerHTML=vLock();return}
   nav.hidden=false;
   nav.innerHTML=TABS.map(([t,l,i])=>`<button class="${ui.tab===t?'on':''}" data-act="tab" data-t="${t}" aria-current="${ui.tab===t?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${l}</button>`).join('');
   $('#app').innerHTML={heute:vHeute,verlauf:vVerlauf,fotos:vFotos,profil:vProfil}[ui.tab]();
@@ -531,7 +563,14 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el) return;
   const a=el.dataset.act,id=el.dataset.id;
   switch(a){
-    case 'begin':{const n=$('#firstName').value.trim();if(!n){$('#firstName').focus();return toast('Bitte gib deinen Namen ein')}S.name=n;save();render();break}
+    case 'begin':{const f=$('#firstName'),n=f?f.value.trim():S.name,p1=$('#pin1').value,p2=$('#pin2').value;
+      if(!n){f.focus();return toast('Bitte gib deinen Namen ein')}
+      if(!/^\d{4,8}$/.test(p1)){$('#pin1').focus();return toast('Das Zahlenpasswort braucht 4 bis 8 Ziffern')}
+      if(p1!==p2){$('#pin2').focus();return toast('Die beiden Eingaben sind verschieden')}
+      const salt=uid();hashPin(p1,salt).then(hash=>{S.name=n;S.pin={hash,salt,len:p1.length};save();unlocked=true;ui.setPin=false;render();watch();toast('Gespeichert')});break}
+    case 'key':pressKey(el.dataset.k);break;
+    case 'pinNew':ui.setPin=true;render();scrollTo(0,0);break;
+    case 'pinCancel':ui.setPin=false;render();break;
     case 'tab':ui.tab=el.dataset.t;render();scrollTo(0,0);if(ui.tab==='heute')watch();break;
     case 'start':startSession(false);break;
     case 'end':askEnd(false);break;
@@ -583,8 +622,8 @@ document.addEventListener('change',e=>{
   if(t.dataset.sel==='radius'){S.gym.r=+t.value;save();toast('Umkreis gespeichert')}
   if(t.dataset.sel==='cmpA'||t.dataset.sel==='cmpB'){ui[t.dataset.sel]=t.value;render()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='firstName')$('[data-act=begin]').click();if(e.key==='Enter'&&e.target.id==='nameIn')e.target.blur();if(e.key==='Escape'&&draft)closeSheet()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}watch();if(!draft)render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='firstName')$('#pin1').focus();if(e.key==='Enter'&&e.target.id==='pin2')$('[data-act=begin]').click();if(!unlocked&&S.pin&&!ui.setPin&&(/^\d$/.test(e.key)||e.key==='Backspace'))pressKey(e.key==='Backspace'?'del':e.key);if(e.key==='Enter'&&e.target.id==='nameIn')e.target.blur();if(e.key==='Escape'&&draft)closeSheet()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}if(hiddenAt&&Date.now()-hiddenAt>5*6e4&&unlocked){unlocked=false;pinBuf='';closeSheet()}{if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}watch();if(!draft)render()}});
 setInterval(()=>{const el=$('#timer');if(el&&S.active){const ms=Date.now()-S.active.start;el.textContent=fmtClock(ms);el.classList.toggle('long',ms>=36e5);const r=$('#ring');if(r)r.style.strokeDashoffset=CIRC*(1-Math.min(1,ms/(S.target*6e4)))}
   if(ui.rest){const l=ui.rest-Date.now(),t=$('#restT');if(l<=0){ui.rest=0;if(navigator.vibrate)navigator.vibrate([200,100,200]);toast('Pause vorbei. Weiter geht es.');if(ui.tab==='heute'&&!draft)render()}else if(t)t.textContent=fmtClock(l)}},500);
 
