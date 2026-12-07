@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lio Schmidt</title>
+<style>
+  :root { --bg:#0b0b12; --a:#7c5cff; --b:#00d4ff; --c:#ff5ca8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% 40%, #1a1630 0%, var(--bg) 60%);
+    color:#fff; font-family: -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  canvas { position:fixed; inset:0; z-index:0; }
+  .wrap { position:relative; z-index:1; text-align:center; padding:0 6vw; }
+  .hello {
+    font-size: clamp(14px, 3.6vw, 22px); letter-spacing:.35em; text-transform:uppercase;
+    color:#b9b4d6; opacity:0; transform:translateY(10px);
+    animation: up .8s ease .2s forwards;
+  }
+  h1 {
+    font-size: clamp(44px, 14vw, 180px); font-weight:800; line-height:1.05;
+    margin-top:.25em; white-space:nowrap;
+  }
+  h1 span {
+    display:inline-block; opacity:0; transform: translateY(60px) rotate(8deg) scale(.6);
+    filter: blur(8px);
+    background: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--a));
+    background-size: 300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: pop .9s cubic-bezier(.2,1.4,.4,1) forwards, shine 6s linear infinite;
+  }
+  h1 .sp { width:.28em; }
+  .line {
+    height:4px; width:0; margin:.6em auto 0; border-radius:4px;
+    background: linear-gradient(90deg, var(--a), var(--b), var(--c));
+    box-shadow: 0 0 20px var(--b);
+    animation: grow 1.2s ease 1.8s forwards;
+  }
+  @keyframes pop { to { opacity:1; transform:none; filter:blur(0); } }
+  @keyframes shine { to { background-position: 300% 0; } }
+  @keyframes up { to { opacity:1; transform:none; } }
+  @keyframes grow { to { width: min(70vw, 520px); } }
+  .replay {
+    position:fixed; bottom:max(24px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+    z-index:2; background:rgba(255,255,255,.08); color:#ddd; border:1px solid rgba(255,255,255,.15);
+    border-radius:999px; padding:10px 20px; font-size:15px; cursor:pointer;
+    opacity:0; animation: up .6s ease 3s forwards; backdrop-filter: blur(6px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1 span, .hello, .line, .replay { animation:none !important; opacity:1; transform:none; filter:none; }
+    .line { width: min(70vw, 520px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap" id="wrap">
+  <div class="hello">Hallo, ich bin</div>
+  <h1 id="name" aria-label="Lio Schmidt"></h1>
+  <div class="line"></div>
+</div>
+<button class="replay" id="replay">Nochmal abspielen</button>
+<script>
+  const NAME = "Lio Schmidt";
+  const h1 = document.getElementById("name");
+  function build() {
+    h1.innerHTML = "";
+    [...NAME].forEach((ch, i) => {
+      const s = document.createElement("span");
+      if (ch === " ") { s.className = "sp"; s.innerHTML = "&nbsp;"; }
+      else s.textContent = ch;
+      s.setAttribute("aria-hidden", "true");
+      s.style.animationDelay = (0.6 + i * 0.09) + "s, 0s";
+      h1.appendChild(s);
+    });
+  }
+  build();
+  document.getElementById("replay").onclick = () => {
+    document.querySelectorAll(".hello, .line").forEach(el => {
+      el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    });
+    build();
+    setTimeout(burst, 1700);
+  };
+
+  // Funkel-Partikel im Hintergrund
+  const c = document.getElementById("fx"), x = c.getContext("2d");
+  let W, H, P = [];
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function size() { W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  addEventListener("resize", size); size();
+  const cols = ["#7c5cff", "#00d4ff", "#ff5ca8", "#ffffff"];
+  for (let i = 0; i < 70; i++) P.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.8+.4,
+    vx: (Math.random()-.5)*.2, vy: -Math.random()*.35-.05, c: cols[i%4], t: Math.random()*6, life: Infinity });
+  function burst() {
+    for (let i = 0; i < 90; i++) {
+      const a = Math.random()*Math.PI*2, v = Math.random()*5+1;
+      P.push({ x: W/2, y: H/2, r: Math.random()*2.4+.6, vx: Math.cos(a)*v, vy: Math.sin(a)*v,
+        c: cols[i%4], t: 0, life: 90 });
+    }
+  }
+  setTimeout(burst, 1700);
+  function loop() {
+    x.clearRect(0,0,W,H);
+    P = P.filter(p => p.life > 0);
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy; p.t += .03;
+      if (p.life !== Infinity) { p.life--; p.vx *= .96; p.vy *= .96; }
+      else { if (p.y < -5) { p.y = H+5; p.x = Math.random()*W; } }
+      const al = p.life === Infinity ? .35 + .35*Math.sin(p.t) : p.life/90;
+      x.globalAlpha = Math.max(al, 0); x.fillStyle = p.c;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) loop();
+</script>
+</body>
+</html>
