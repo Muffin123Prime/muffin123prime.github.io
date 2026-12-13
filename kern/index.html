@@ -159,6 +159,42 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 .rng u.ok{background:rgba(95,191,138,.45)}
 .rng i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--s1);transform:translate(-50%,-50%);left:var(--p)}
 
+/* Stress, Körperalter, Einflüsse */
+.gauge{display:flex;flex-direction:column;align-items:center;padding:22px 0 18px;margin-top:10px}
+.gauge svg{width:min(70vw,260px)}
+.gauge p{font-size:13px;color:var(--t3);margin-top:2px}
+.sb{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:4px 0 16px}
+.s3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.s3>div+div{padding-left:14px;border-left:1px solid var(--hair)}
+.s3 .n{font-size:24px;display:block;margin:6px 0 2px}
+.s3 .l{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--t2)}
+.s3 .l i{width:8px;height:8px;border-radius:2px}
+.s3 .dl{font-size:12px;color:var(--t3)}
+.duo{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:22px;border-top:1px solid var(--hair)}
+.duo div{text-align:center;padding-top:16px}
+.duo div+div{border-left:1px solid var(--hair)}
+.duo .n{font-size:30px;display:block}
+.duo span:not(.n){font-size:13px;color:var(--t2)}
+.age{display:flex;align-items:center;gap:20px}
+.age svg{width:124px;height:124px;flex:none}
+.age .tx b{display:block;font-size:17px;font-weight:600}
+.age .tx span{font-size:14px;color:var(--t2);line-height:1.4;display:block;margin-top:4px}
+.pace{margin-top:20px}
+.pace .top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--t2)}
+.pace .top .n{font-size:22px;color:var(--t1)}
+.ticks{position:relative;height:30px;margin-top:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1.5px,transparent 1.5px 6px);border-radius:2px}
+.ticks i{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--t1);transform:translateX(-50%)}
+.ticks u{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(95,191,138,.35));}
+.imp{display:grid;grid-template-columns:1fr 48px;gap:4px 12px;align-items:center;padding:12px 0}
+.imp+.imp{border-top:1px solid var(--hair)}
+.imp b{font-size:15px;font-weight:500}
+.imp em{font-style:normal;font-size:13px;font-weight:600;text-align:right}
+.dv{grid-column:1/-1;display:flex;height:6px;margin-top:6px}
+.dv div{flex:1;position:relative;background:var(--s3)}
+.dv div:first-child{border-radius:3px 0 0 3px;margin-right:1px}.dv div:last-child{border-radius:0 3px 3px 0}
+.dv span{position:absolute;top:0;bottom:0;border-radius:3px}
+.imph{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);padding-bottom:6px}
+
 /* Leiste */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;
   width:calc(100% - 28px);max-width:420px;height:66px;border-radius:33px;padding:5px;display:flex;
@@ -199,6 +235,12 @@ section{display:none}section.on{display:block;animation:in .4s cubic-bezier(.2,.
         <div class="track" id="tgt"></div>
         <div class="scale"><span>0</span><span>Optimaler Bereich</span><span>21</span></div>
       </div>
+    </div>
+
+    <h2>Stress <small id="oStT"></small></h2>
+    <div class="card tap" data-go="stress" style="display:flex;align-items:center;gap:16px">
+      <svg id="oGauge" viewBox="0 0 200 118" style="width:120px;flex:none"></svg>
+      <div><div class="lead" id="oStL"></div><div style="font-size:13px;color:var(--t2);margin-top:4px" id="oStS"></div></div>
     </div>
 
     <h2>Vitalwerte <small>vs. 30 Tage</small></h2>
@@ -251,7 +293,8 @@ section{display:none}section.on{display:block;animation:in .4s cubic-bezier(.2,.
 
   <!-- SCHLAF -->
   <section id="s-schlaf">
-    <div class="card big"><svg id="h3"></svg><div class="status"><i style="background:var(--lilac)"></i><span id="slpSt"></span></div><p id="slpTx"></p></div>
+    <div class="card big"><svg id="h3"></svg><div class="status"><i style="background:var(--lilac)"></i><span id="slpSt"></span></div><p id="slpTx"></p>
+      <div class="duo"><div><span class="n" id="slpA"></span><span>Geschlafen</span></div><div><span class="n" id="slpN" style="color:var(--lilac)"></span><span>Schlafbedarf</span></div></div></div>
     <h2>Schlafphasen <small id="slpWin"></small></h2>
     <div class="card">
       <svg id="hyp" viewBox="0 0 340 128" style="width:100%;display:block;overflow:visible"></svg>
@@ -261,6 +304,19 @@ section{display:none}section.on{display:block;animation:in .4s cubic-bezier(.2,.
     <div class="tiles" id="slpTiles"></div>
     <h2>Heute Nacht</h2>
     <div class="card need" id="need"></div>
+  </section>
+
+  <!-- STRESS -->
+  <section id="s-stress">
+    <div class="card gauge"><svg id="gBig" viewBox="0 0 200 134"></svg><p id="gUpd"></p></div>
+    <div class="card" style="margin-top:10px"><p class="lead" id="stMsg"></p></div>
+    <h2>Verlauf <small id="stRange"></small></h2>
+    <div class="card chart">
+      <div class="readout"><span class="n" id="stV"></span><span id="stL"></span></div>
+      <svg id="stChart" viewBox="0 0 340 150"></svg>
+    </div>
+    <h2>Stresszeit <small id="stCmp"></small></h2>
+    <div class="card"><div class="sb" id="stBar"></div><div class="s3" id="st3"></div></div>
   </section>
 
   <!-- PROFIL -->
@@ -276,6 +332,10 @@ section{display:none}section.on{display:block;animation:in .4s cubic-bezier(.2,.
     <h2>Körperzusammensetzung <small id="bodyT"></small></h2>
     <div class="card"><div class="comp"><svg id="compRing" viewBox="0 0 128 128"></svg><div class="cl" id="cl"></div></div></div>
     <div class="group" style="margin-top:10px" id="cr"></div>
+    <h2>Körperalter <small>Wöchentlich</small></h2>
+    <div class="card" id="ageCard"></div>
+    <h2>Was deine Erholung beeinflusst <small>90 Tage</small></h2>
+    <div class="card"><div class="imph"><span>Schadet</span><span>Hilft</span></div><div id="imps"></div></div>
     <h2>Durchschnitt <small>30 Tage</small></h2>
     <div class="tiles" id="avg30"></div>
   </section>
@@ -286,6 +346,7 @@ section{display:none}section.on{display:block;animation:in .4s cubic-bezier(.2,.
   <button data-go="erholung"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>Erholung</button>
   <button data-go="belastung"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Belastung</button>
   <button data-go="schlaf"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Schlaf</button>
+  <button data-go="stress"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></svg>Stress</button>
 </nav>
 
 <script>
@@ -436,9 +497,10 @@ function render(){
     {k:'Kalorien',i:'flame',c:'#d9a35c',v:th(D.kcal),u:'kcal',chip:'<span class="chip">Gesamt</span>',sp:wk7.map(x=>x.kcal),go:'belastung'}].map(tile).join('');
 
   // Herzfrequenz
+  const nowD=new Date(),nowMin=offset?1440:nowD.getHours()*60+nowD.getMinutes();
   const hr=hrCurve(D),H=122,y=v=>H-(v-40)/150*H;
   const hAvg=hr.reduce((a,b)=>a+b,0)/hr.length,hMax=Math.max(...hr),hMin=Math.min(...hr);
-  const pts=[];for(let i=0;i<hr.length;i+=3)pts.push([i/(hr.length-1)*W,y(hr[i])]);
+  const pts=[];for(let i=0;i<hr.length&&i*2<=nowMin;i+=3)pts.push([i/(hr.length-1)*W,y(hr[i])]);
   const dd=smooth(pts);
   const setHr=i=>{if(i<0){$('hrV').textContent=`${Math.round(hMin)}–${Math.round(hMax)}`;$('hrL').textContent='bpm Spanne · Ø '+Math.round(hAvg)}
     else{$('hrV').textContent=Math.round(hr[i*3]);$('hrL').textContent='bpm um '+clock(i*6)}};
@@ -446,12 +508,12 @@ function render(){
   $('hrDay').innerHTML=`<defs><linearGradient id="hrs" gradientUnits="userSpaceOnUse" x1="0" y1="${y(180)}" x2="0" y2="${y(50)}"><stop offset="0" stop-color="${C.red}"/><stop offset=".35" stop-color="#d9a35c"/><stop offset=".6" stop-color="${C.pink}"/><stop offset="1" stop-color="#ff6b8a"/></linearGradient>
      <linearGradient id="hrf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.pink}" stop-opacity=".1"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></linearGradient></defs>
    ${[60,100,140,180].map(v=>`<line x1="0" x2="${W-26}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${W}" y="${y(v)+3.5}" text-anchor="end" font-size="10" fill="rgba(235,235,245,.3)">${v}</text>`).join('')}
-   <path d="${dd} L${W},${H} L0,${H}Z" fill="url(#hrf)"/><path d="${dd}" fill="none" stroke="${C.pink}" stroke-width="1.3" stroke-linejoin="round"/>
+   <path d="${dd} L${pts[pts.length-1][0]},${H} L0,${H}Z" fill="url(#hrf)"/><path d="${dd}" fill="none" stroke="${C.pink}" stroke-width="1.3" stroke-linejoin="round"/>
    ${['0 Uhr','6','12','18','24'].map((l,i)=>`<text x="${i*W/4}" y="${H+22}" text-anchor="${i?i==4?'end':'middle':'start'}" font-size="11" fill="rgba(235,235,245,.3)">${l}</text>`).join('')}`;
   interact($('hrDay'),pts,setHr);
 
   // Aktivitäten
-  const acts=[...D.acts].sort((a,b)=>b[2]-a[2]);
+  const acts=D.acts.filter(a=>a[2]<nowMin).sort((a,b)=>b[2]-a[2]);
   $('actN').textContent=acts.length+(acts.length==1?' Aktivität':' Aktivitäten');
   const actHtml=acts.map(a=>`<div class="it"><div class="ico"><svg viewBox="0 0 24 24">${ICON[a[1]]}</svg></div>
     <div class="tx"><b>${a[0]}</b><span>${clock(a[2])} bis ${clock(a[2]+a[3])} · ${Math.round(a[3])} min</span></div>
@@ -519,7 +581,8 @@ function render(){
 
   // Schlaf
   dial('h3',D.slp/100,C.violet,C.lilac,D.slp+'%','Schlafleistung',1);
-  $('slpSt').textContent=`${hm(D.asleep)} h geschlafen`;
+  $('slpSt').textContent=D.slp>=85?'Optimaler Schlaf':D.slp>=70?'Ausreichender Schlaf':'Zu wenig Schlaf';
+  $('slpA').textContent=hm(D.asleep);$('slpN').textContent=hm(D.need);
   $('slpTx').textContent=`Von ${hm(D.need)} h Schlafbedarf. Eingeschlafen um ${clock(D.bed+D.wakeMin*.35)}, aufgewacht um ${clock(D.wakeT)}.`;
   const sr=rng(seedOf(D.d)*104729),seq=[[0,4+sr()*8]];
   for(let c=0;c<5;c++){seq.push([2,18+sr()*14]);const deep=Math.max(0,42-c*11+sr()*10);if(deep>4)seq.push([3,deep]);seq.push([2,8+sr()*10]);seq.push([1,10+c*6+sr()*8]);if(sr()<.55)seq.push([0,2+sr()*5])}
@@ -551,6 +614,53 @@ function render(){
     <div class="nl"><span><i style="background:#d9a35c"></i>Schlafschuld</span><b>+${debt} min</b></div>
     <div class="nl"><span><i style="background:transparent"></i>Wecker</span><b>${clock(nd.wakeT)}</b></div>`;
 
+  // Stress
+  const stS=stressSeries(D,hr),stNow=stS.filter((v,i)=>i*10<=nowMin);
+  const cur=offset?stS.filter((v,i)=>i*10>=D.wakeT&&i*10<=D.bed).reduce((a,b,_,A)=>a+b/A.length,0):stNow[stNow.length-1];
+  const lvT=v=>v<1?'Niedrig':v<2?'Mittel':'Hoch',lvC=v=>v<1?C.green:v<2?C.yellow:C.red;
+  gauge('gBig',cur,lvT(cur),lvC(cur),true);gauge('oGauge',cur,lvT(cur),lvC(cur),false);
+  $('gUpd').textContent=offset?'Tagesdurchschnitt':'Aktualisiert um '+clock(Math.floor(nowMin/10)*10);
+  const bk=stressBuckets(stS,D,nowMin),typ=[0,0,0],prevSame=[7,14,21,28].map(n=>dayData(addDays(day,-n)));
+  prevSame.forEach(P=>{const b=stressBuckets(stressSeries(P,hrCurve(P)),P,nowMin);b.forEach((v,i)=>typ[i]+=v/4)});
+  const msgs=['Dein Ruhepuls und deine HRV liegen im normalen Bereich. Dein Körper ist entspannt.','Dein Ruhepuls ist leicht erhöht und deine HRV etwas niedriger als sonst. Dein Körper ist mäßig aktiviert.','Dein Körper ist stark aktiviert. Plane bewusst Pausen und Atemübungen ein.'];
+  $('stMsg').innerHTML=`<b>${lvT(cur)}er Stress.</b> <em>${msgs[cur<1?0:cur<2?1:2]}</em>`.replace('Niedriger','Niedriger').replace('Mitteler','Mittlerer').replace('Hocher','Hoher');
+  $('oStL').textContent=lvT(cur)+(offset?' im Schnitt':' gerade');
+  $('oStS').textContent=`Hoher Stress ${hm(bk[2])} h · Niedrig ${hm(bk[0])} h`;
+  $('oStT').textContent=offset?'Tagesschnitt':'Live';
+  const sy=v=>H-v/3*H,sp=[];stS.forEach((v,i)=>{if(i*10<=nowMin)sp.push([i/143*W,sy(v)])});
+  const sd=smooth(sp),bx=D.wakeT/1440*W,ex=Math.min(D.bed,1440)/1440*W;
+  const setSt=i=>{if(i<0){$('stV').textContent=dec(cur);$('stL').textContent=offset?'Tagesdurchschnitt':'aktuell'}else{$('stV').textContent=dec(stS[i]);$('stL').textContent='um '+clock(i*10)}};setSt(-1);
+  $('stRange').textContent='0 bis 3';
+  $('stChart').innerHTML=`<defs><linearGradient id="stgr" gradientUnits="userSpaceOnUse" x1="0" y1="${sy(3)}" x2="0" y2="${sy(0)}"><stop offset="0" stop-color="${C.red}"/><stop offset=".333" stop-color="${C.red}"/><stop offset=".333" stop-color="${C.yellow}"/><stop offset=".666" stop-color="${C.yellow}"/><stop offset=".666" stop-color="${C.green}"/><stop offset="1" stop-color="${C.green}"/></linearGradient></defs>
+    <rect x="0" y="0" width="${bx}" height="${H}" fill="rgba(155,151,224,.07)"/>${ex<W?`<rect x="${ex}" y="0" width="${W-ex}" height="${H}" fill="rgba(155,151,224,.07)"/>`:''}
+    <path d="M${bx/2-5},4a6,6 0 1 0 8,8a5,5 0 0 1-8,-8z" fill="${C.lilac}" opacity=".8"/>
+    ${[1,2,3].map(v=>`<line x1="0" x2="${W-18}" y1="${sy(v)}" y2="${sy(v)}" stroke="rgba(255,255,255,.07)"/><text x="${W}" y="${sy(v)+3.5}" text-anchor="end" font-size="10" fill="rgba(235,235,245,.3)">${v}</text>`).join('')}
+    <path d="${sd}" fill="none" stroke="url(#stgr)" stroke-width="1.6" stroke-linejoin="round"/>
+    ${['0 Uhr','6','12','18','24'].map((l,i)=>`<text x="${i*W/4}" y="${H+22}" text-anchor="${i?i==4?'end':'middle':'start'}" font-size="11" fill="rgba(235,235,245,.3)">${l}</text>`).join('')}`;
+  interact($('stChart'),sp,setSt);
+  const bt=bk[0]+bk[1]+bk[2]||1,cols=[C.green,C.yellow,C.red];
+  $('stCmp').textContent='vs. üblicher '+['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][day.getDay()];
+  $('stBar').innerHTML=bk.map((v,i)=>v?`<div style="flex:${v};background:${cols[i]}"></div>`:'').join('');
+  $('st3').innerHTML=['Niedrig','Mittel','Hoch'].map((l,i)=>{const d=typ[i]?Math.round((bk[i]-typ[i])/typ[i]*100):0,good=i==0?d>=0:d<=0;
+    return `<div><div class="l"><i style="background:${cols[i]}"></i>${l}</div><span class="n">${hm(bk[i])}</span><span class="dl" style="color:${d?good?'var(--green)':'var(--red)':'var(--t3)'}">${d>0?'+':d<0?'−':'±'}${Math.abs(d)} %</span></div>`}).join('');
+
+  // Körperalter (ändert sich wöchentlich)
+  const wkStart=addDays(day,-((day.getDay()+6)%7)),ar=rng(seedOf(wkStart)*31337);
+  const recAvg=past.reduce((t,x)=>t+x.rec,0)/30,slpAvg=past.reduce((t,x)=>t+x.asleep,0)/30;
+  const pace=Math.round(clamp(1.05-(recAvg-55)*.008-(slpAvg-420)*.0012+(ar()-.5)*.08,.6,1.2)*10)/10;
+  const younger=Math.round((2.6+(1-pace)*6+ar()*.6)*10)/10;
+  const nextUp=7-((day.getDay()+6)%7);
+  $('ageCard').innerHTML=`<div class="age">${ageRing(younger)}<div class="tx"><b>${dec(younger)} Jahre jünger</b><span>Dein Körper altert langsamer als dein tatsächliches Alter. Grund dafür sind deine gute VO2max und dein Schlaf.</span><span style="color:var(--t3);font-size:12px;margin-top:8px">Nächstes Update in ${nextUp} ${nextUp==1?'Tag':'Tagen'}</span></div></div>
+    <div class="pace"><div class="top"><span>Tempo der Alterung</span><span class="n">${dec(pace)}x</span></div>
+    <div class="ticks"><u style="left:0;width:${(pace-.4)/1.2*100}%"></u><i style="left:${(pace-.4)/1.2*100}%"></i></div>
+    <div class="scale"><span>Langsamer 0,4x</span><span>1,0x</span><span>Schneller 1,6x</span></div></div>`;
+
+  // Einflüsse
+  const IM=[['Schlafleistung über 85 %',21],['Ausreichend Wasser getrunken',18],['Lesen im Bett',9],['Spaziergang am Abend',7],['Koffein nach 16 Uhr',-6],['Spätes Essen',-9],['Handy im Bett',-12]];
+  const im=IM.map(([t,v])=>[t,Math.round(v+(ar()-.5)*4)]);
+  $('imps').innerHTML=im.map(([t,v])=>`<div class="imp"><b>${t}</b><em style="color:${v>0?'var(--green)':'var(--red)'}">${v>0?'+':'−'}${Math.abs(v)} %</em>
+    <div class="dv"><div>${v<0?`<span style="right:0;width:${-v/25*100}%;background:${C.red}"></span>`:''}</div><div>${v>0?`<span style="left:0;width:${v/25*100}%;background:${C.green}"></span>`:''}</div></div></div>`).join('');
+
   // Profil
   const cyc=Math.round((day-new Date(2025,2,1,12))/864e5);
   $('since').textContent=`Mitglied seit März 2025 · ${cyc} Tage`;
@@ -566,6 +676,30 @@ function render(){
   animate(document.querySelector('section.on'));
 }
 
+function stressSeries(D,hr){
+  const r=rng(seedOf(D.d)*6151),boost=D.rec<34?.45:D.rec<67?.2:0,out=[];let last=.5;
+  for(let i=0;i<144;i++){const m=i*10,h=(hr[m/2]+hr[m/2+1]+hr[m/2+2]+hr[m/2+3]+hr[m/2+4])/5;
+    const sleep=m<D.wakeT||m>D.bed,act=D.acts.some(a=>m>=a[2]-5&&m<=a[2]+a[3]+15);
+    let v=sleep?.2+r()*.35:act?last*.9+r()*.2:clamp(.55+(h-(D.rhr+15))/13+boost+(r()-.5)*.5,0,3);
+    out.push(v);last=v}
+  return out.map((v,i)=>(out[Math.max(0,i-1)]+v*2+out[Math.min(143,i+1)])/4);
+}
+function stressBuckets(S,D,nowMin){const b=[0,0,0];S.forEach((v,i)=>{const m=i*10;if(m<D.wakeT||m>D.bed||m>nowMin)return;b[v<1?0:v<2?1:2]+=10});return b}
+function gauge(id,v,label,col,big){
+  const cx=100,cy=100,r=82,a0=Math.PI*1.1,a1=-Math.PI*.1,ang=t=>a0+(a1-a0)*t,pt=(t,rr)=>[cx+Math.cos(ang(t))*rr,cy-Math.sin(ang(t))*rr];
+  const arc=(t0,t1)=>{const p=pt(t0,r),q=pt(t1,r);return `M${p[0]},${p[1]} A${r},${r} 0 0 1 ${q[0]},${q[1]}`};
+  const segs=[[0,.325,C.green],[.342,.658,C.yellow],[.675,1,C.red]],t=clamp(v/3,0,1),k=pt(t,r);
+  $(id).innerHTML=segs.map(s=>`<path d="${arc(s[0],s[1])}" fill="none" stroke="${s[2]}" stroke-width="${big?7:10}" stroke-linecap="round" opacity=".28"/>`).join('')+
+    `<path d="${arc(0,Math.max(t,.01))}" fill="none" stroke="${col}" stroke-width="${big?7:10}" stroke-linecap="round"/>
+    <circle cx="${k[0]}" cy="${k[1]}" r="${big?8:10}" fill="#f5f5f7" stroke="#101012" stroke-width="4"/>
+    <text x="100" y="${big?84:88}" text-anchor="middle" fill="#f5f5f7" font-family="ui-rounded,'SF Pro Rounded',-apple-system,Inter,sans-serif" font-size="${big?46:48}" font-weight="600" letter-spacing="-1">${dec(v)}</text>
+    ${big?`<text x="100" y="108" text-anchor="middle" fill="${col}" font-family="-apple-system,Inter,sans-serif" font-size="14" font-weight="600">${label}</text>
+    <text x="${pt(0,r)[0]}" y="132" text-anchor="middle" fill="rgba(235,235,245,.3)" font-size="10">0</text><text x="${pt(1,r)[0]}" y="132" text-anchor="middle" fill="rgba(235,235,245,.3)" font-size="10">3</text>`:''}`;
+}
+function ageRing(younger){
+  const r=rng(77),dots=Array.from({length:150},()=>{const a=r()*Math.PI*2,d=44+(r()+r()+r()-1.5)*7;return `<circle cx="${62+Math.cos(a)*d}" cy="${62+Math.sin(a)*d}" r="${.6+r()*1.1}" fill="${C.green}" opacity="${.25+r()*.6}"/>`}).join('');
+  return `<svg viewBox="0 0 124 124">${dots}<text x="62" y="60" text-anchor="middle" dominant-baseline="central" fill="#f5f5f7" font-family="ui-rounded,'SF Pro Rounded',-apple-system,Inter,sans-serif" font-size="24" font-weight="600" letter-spacing="-.5">−${dec(younger)}</text><text x="62" y="80" text-anchor="middle" fill="rgba(235,235,245,.5)" font-size="10" font-family="-apple-system,Inter,sans-serif">Jahre</text></svg>`;
+}
 function bodyComp(D){
   const fat=9.0,parts=[['Muskeln',C.green,48.1],['Körperfett','#d9a35c',fat],['Knochen','#e5e5ea',4.8],['Sonstiges','#3a3a3f',100-48.1-fat-4.8]];
   const r=54,sw=14,Cc=2*Math.PI*r,gap=3;let off=0,h='';
@@ -583,7 +717,7 @@ function bodyComp(D){
     `<div class="cr"><div class="h"><span>Fettfreie Masse</span><b>59,1 kg</b></div></div><div class="cr"><div class="h"><span>Grundumsatz</span><b>1.647 kcal</b></div></div>`;
 }
 
-const TITLES={heute:'Übersicht',erholung:'Erholung',belastung:'Belastung',schlaf:'Schlaf',profil:'Profil'};
+const TITLES={stress:'Stress',heute:'Übersicht',erholung:'Erholung',belastung:'Belastung',schlaf:'Schlaf',profil:'Profil'};
 function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));
   $('title').textContent=TITLES[id];scrollTo({top:0});animate($('s-'+id))}
