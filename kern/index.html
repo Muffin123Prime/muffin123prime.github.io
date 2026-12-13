@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>KERN</title>
+
+<style>
+:root{
+  --bg:#000; --s1:#0c0c0e; --s2:#141417; --hair:rgba(255,255,255,.07);
+  --t1:#f5f5f7; --t2:rgba(245,245,247,.56); --t3:rgba(245,245,247,.32);
+  --rec:#16ec06; --recA:#0fbf5c; --mid:#ffde00; --low:#ff3b30;
+  --str:#0093e7; --strA:#38c6ff; --slp:#7b8cff; --slpA:#b9a6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.01em;
+  padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
+.app{max-width:430px;margin:0 auto;padding:0 20px}
+.lab{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)}
+.num{font-weight:600;letter-spacing:-.03em}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+.me{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:radial-gradient(120% 120% at 30% 20%,#3a3a40,#161618);
+  border:1px solid var(--hair);display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.02em}
+.me b{font-size:15px;font-weight:600}
+.icons{display:flex;gap:6px}
+.ib{width:34px;height:34px;border-radius:50%;background:var(--s1);border:1px solid var(--hair);display:grid;place-items:center}
+.ib svg{width:16px;height:16px;stroke:var(--t1);fill:none;stroke-width:1.6}
+.day{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 0 6px;font-size:14px;font-weight:500}
+.day svg{width:14px;height:14px;stroke:var(--t3);fill:none;stroke-width:2}
+
+/* Ringe */
+.dials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 0 8px}
+.dial{text-align:center;cursor:pointer}
+.dial svg{width:100%;max-width:112px;aspect-ratio:1;display:block;margin:0 auto}
+.dial .lab{margin-top:10px}
+
+.panel{background:var(--s1);border:1px solid var(--hair);border-radius:22px;padding:18px;margin-top:12px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.ph .r{font-size:12px;color:var(--t3)}
+.msg{font-size:15px;line-height:1.45;color:var(--t1);font-weight:400}
+.msg em{font-style:normal;color:var(--t2)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--hair);margin-top:16px}
+.stat{padding:14px 0 2px}
+.stat+.stat{padding-left:14px;border-left:1px solid var(--hair)}
+.stat .v{font-size:22px;font-weight:600;letter-spacing:-.03em;margin-top:6px}
+.stat .v small{font-size:11px;color:var(--t2);font-weight:500;margin-left:2px;letter-spacing:0}
+.stat .d{font-size:11px;margin-top:3px;color:var(--t3)}
+.g{color:var(--rec)!important}
+
+.list .it{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--hair)}
+.list .it:first-child{border-top:none;padding-top:2px}
+.list .ic{width:36px;height:36px;border-radius:11px;background:var(--s2);display:grid;place-items:center;flex:none}
+.list .ic svg{width:18px;height:18px;stroke:var(--t1);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.list .tx{flex:1;min-width:0}
+.list .tx b{font-size:15px;font-weight:500;display:block}
+.list .tx span{font-size:12px;color:var(--t3)}
+.list .sc{font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--strA)}
+
+.seg{display:flex;background:var(--s2);border-radius:10px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;padding:7px 0;border-radius:8px;font-size:12px;font-weight:500;color:var(--t2);transition:.2s}
+.seg button.on{background:#2a2a2e;color:var(--t1)}
+svg.ch{width:100%;display:block;overflow:visible}
+
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-top:1px solid var(--hair);font-size:15px}
+.kv:first-child{border-top:none;padding-top:0}
+.kv span{color:var(--t2)} .kv b{font-weight:500}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:22px 0 6px}
+.hero svg{width:210px;height:210px}
+.hero .sub{font-size:13px;color:var(--t2);margin-top:12px}
+
+.zone{display:grid;grid-template-columns:28px 1fr 52px;align-items:center;gap:10px;font-size:12px;margin:9px 0}
+.zone span{color:var(--t3)} .zone i{display:block;height:6px;border-radius:3px;background:var(--s2);overflow:hidden}
+.zone i b{display:block;height:100%;border-radius:3px}
+.zone em{font-style:normal;text-align:right;color:var(--t2)}
+
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:16px;font-size:13px}
+.leg div{display:flex;align-items:center;gap:8px;color:var(--t2)}
+.leg i{width:8px;height:8px;border-radius:2px}
+.leg b{margin-left:auto;color:var(--t1);font-weight:500}
+
+.pro{display:flex;flex-direction:column;align-items:center;padding:28px 0 8px}
+.pro .av{width:76px;height:76px;font-size:24px}
+.pro h2{font-size:22px;font-weight:600;margin-top:14px;letter-spacing:-.02em}
+.pro p{font-size:13px;color:var(--t3);margin-top:4px}
+.badge{display:inline-flex;gap:6px;align-items:center;margin-top:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--hair);font-size:11px;letter-spacing:.12em;color:var(--t2)}
+
+.comp{display:flex;align-items:center;gap:18px}
+.comp svg{width:132px;height:132px;flex:none}
+.compLeg{flex:1;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.compLeg div{display:flex;align-items:center;gap:8px;color:var(--t2)}
+.compLeg i{width:8px;height:8px;border-radius:2px}
+.compLeg b{margin-left:auto;color:var(--t1);font-weight:500}
+.cr{padding:14px 0;border-top:1px solid var(--hair)}
+.cr .h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.cr .h span{color:var(--t2)} .cr .h b{font-weight:500}
+.cr .h b small{color:var(--t3);font-weight:400;font-size:12px;margin-left:6px}
+.rng{position:relative;height:4px;border-radius:2px;margin:12px 0 6px;
+  background:linear-gradient(90deg,#3a3a42 0,#3a3a42 var(--a),#16ec06 var(--a),#16ec06 var(--b),#3a3a42 var(--b))}
+.rng i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#f5f5f7;border:2px solid #000;transform:translate(-50%,-50%);left:var(--p)}
+.cr .sc2{display:flex;justify-content:space-between;font-size:10px;color:var(--t3)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.82);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-top:1px solid var(--hair);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:9}
+nav .in{max-width:430px;margin:0 auto;display:flex;justify-content:space-around}
+nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:500;color:var(--t3);width:64px;padding-top:4px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--t1)}
+section{display:none;animation:f .35s ease} section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.day button{display:grid;place-items:center;width:30px;height:30px}
+.day button:disabled{opacity:.25}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="top">
+    <div class="me"><div class="av">LS</div><b>Leven</b></div>
+    <div class="icons">
+      <div class="ib"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+      <div class="ib"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <button id="prev" aria-label="Vorheriger Tag"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span id="today"></span>
+    <button id="next" aria-label="Nächster Tag"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+
+  <!-- ÜBERSICHT -->
+  <section id="s-heute" class="on">
+    <div class="dials">
+      <div class="dial" data-go="schlaf"><svg id="d3"></svg><div class="lab">Schlaf</div></div>
+      <div class="dial" data-go="erholung"><svg id="d1"></svg><div class="lab">Erholung</div></div>
+      <div class="dial" data-go="belastung"><svg id="d2"></svg><div class="lab">Belastung</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="lab">Tagesausblick</span><span class="r" id="upd"></span></div>
+      <p class="msg" id="msg"></p>
+      <div class="stats">
+        <div class="stat"><div class="lab">HRV</div><div class="v" id="oHrv"></div><div class="d" id="oHrvD"></div></div>
+        <div class="stat"><div class="lab">Ruhepuls</div><div class="v" id="oRhr"></div><div class="d" id="oRhrD"></div></div>
+        <div class="stat"><div class="lab">Kalorien</div><div class="v" id="oKcal"></div><div class="d">kcal</div></div>
+      </div>
+    </div>
+
+    <div class="panel" data-go="profil" style="cursor:pointer">
+      <div class="ph"><span class="lab">Körper</span><span class="r">Details ›</span></div>
+      <div class="stats" style="border-top:none;margin-top:0">
+        <div class="stat" style="padding-top:0"><div class="lab">Körperfett</div><div class="v">9,0<small>%</small></div><div class="d g">↓ 0,4 / 30 T</div></div>
+        <div class="stat" style="padding-top:0"><div class="lab">Muskeln</div><div class="v">48,1<small>%</small></div><div class="d g">↑ 0,6 / 30 T</div></div>
+        <div class="stat" style="padding-top:0"><div class="lab">Wasser</div><div class="v" id="oWater"></div><div class="d">stabil</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="lab">Herzfrequenz</span><span class="r" id="hrSum"></span></div>
+      <svg class="ch" id="hrDay" viewBox="0 0 340 140"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="lab">Aktivitäten</span><span class="r" id="actN"></span></div>
+      <div class="list" id="acts"></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="lab">7 Tage</span><span class="r" id="wkAvg"></span></div>
+      <div class="seg">
+        <button class="on" data-w="rec">Erholung</button><button data-w="str">Belastung</button><button data-w="slp">Schlaf</button>
+      </div>
+      <svg class="ch" id="week" viewBox="0 0 340 150"></svg>
+    </div>
+  </section>
+
+  <!-- ERHOLUNG -->
+  <section id="s-erholung">
+    <div class="hero"><svg id="h1"></svg><div class="sub" id="recSub"></div></div>
+    <div class="panel">
+      <div class="ph"><span class="lab">Herzfrequenzvariabilität</span><span class="r">30 Tage</span></div>
+      <svg class="ch" id="hrv" viewBox="0 0 340 140"></svg>
+    </div>
+    <div class="panel" id="recRows"></div>
+  </section>
+
+  <!-- BELASTUNG -->
+  <section id="s-belastung">
+    <div class="hero"><svg id="h2"></svg><div class="sub" id="strSub"></div></div>
+    <div class="panel">
+      <div class="ph"><span class="lab">Herzfrequenzzonen</span><span class="r">Tag</span></div>
+      <div id="zones"></div>
+    </div>
+    <div class="panel" id="strRows"></div>
+  </section>
+
+  <!-- SCHLAF -->
+  <section id="s-schlaf">
+    <div class="hero"><svg id="h3"></svg><div class="sub" id="slpSub"></div></div>
+    <div class="panel">
+      <div class="ph"><span class="lab">Schlafphasen</span><span class="r" id="slpWin"></span></div>
+      <svg class="ch" id="hyp" viewBox="0 0 340 130"></svg>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="panel" id="slpRows"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="s-profil">
+    <div class="pro"><div class="av">LS</div><h2>Leven Schmidt</h2><p>Mitglied seit März 2025</p><span class="badge" id="cyc"></span></div>
+    <div class="panel">
+      <div class="kv"><span>Größe</span><b>175 cm</b></div>
+      <div class="kv"><span>Gewicht</span><b>65,0 kg</b></div>
+      <div class="kv"><span>BMI</span><b>21,2</b></div>
+      <div class="kv"><span>Max. Herzfrequenz</span><b>196 bpm</b></div>
+    </div>
+    <div class="panel" id="body">
+      <div class="ph"><span class="lab">Körperzusammensetzung</span><span class="r" id="bodyT"></span></div>
+      <div class="comp"><svg id="compRing"></svg><div class="compLeg" id="compLeg"></div></div>
+      <div id="compRows" style="margin-top:8px"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="lab">Ø 30 Tage</span></div>
+      <div class="stats" style="border-top:none;margin-top:0" id="avg30"></div>
+    </div>
+  </section>
+</div>
+
+<nav><div class="in">
+  <button class="on" data-go="heute"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Übersicht</button>
+  <button data-go="erholung"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>Erholung</button>
+  <button data-go="belastung"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Belastung</button>
+  <button data-go="schlaf"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>Schlaf</button>
+  <button data-go="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5"/></svg>Profil</button>
+</div></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const dec=(v,n=1)=>v.toFixed(n).replace('.',',');
+const th=v=>Math.round(v).toLocaleString('de-DE');
+const hm=min=>Math.floor(min/60)+':'+String(Math.round(min%60)).padStart(2,'0');
+const clock=min=>{min=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MAXHR=196;
+
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const seedOf=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+
+const ICON={
+  kraft:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>',
+  gehen:'<circle cx="13" cy="4" r="2"/><path d="m10 21 2-6 3 3v3M8 12l2-4 4 1 2 3M12 15l-1-4"/>',
+  rad:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M15 6h2l1.5 11M5.5 17 9 9h7M12 17 9 9"/>',
+  lauf:'<circle cx="14" cy="4" r="2"/><path d="M5 21l4-6 3 2 1-5 4 3h3M8 11l3-3 4 1"/>'
+};
+
+// Ein kompletter Tag, nur aus dem Datum berechnet
+const cache={};
+function dayData(d){
+  const k=seedOf(d);if(cache[k])return cache[k];
+  const r=rng(k*2654435761);
+  const need=480+r()*30;
+  const bedR=r();
+  const asleep=375+r()*125;
+  const wakeMin=22+r()*30;
+  const inBed=asleep+wakeMin;
+  const school=d.getDay()>=1&&d.getDay()<=5;
+  const wakeT=school?6*60+30+bedR*28:8*60+bedR*85;
+  const bed=wakeT+1440-inBed;
+  const slp=Math.round(clamp(asleep/need*100,55,98));
+  const hrv=Math.round(52+r()*24);
+  const rhr=Math.round(clamp(60-(hrv-52)*.3+r()*3,49,62));
+  const rec=Math.round(clamp((hrv-50)*2.3+(slp-70)*.9+22+r()*12,14,98));
+  const acts=[];
+  if(r()<.55){const s=7*60+30+r()*40,du=18+r()*16;acts.push(['Radfahren','rad',s,du,110+r()*14])}
+  {const s=(school?14*60+15:12*60)+r()*60,du=22+r()*30;acts.push(['Gehen','gehen',s,du,98+r()*10])}
+  const ev=r();
+  if(ev<.5){const s=17*60+r()*90,du=45+r()*30;acts.push(['Krafttraining','kraft',s,du,120+r()*14])}
+  else if(ev<.78){const s=17*60+30+r()*90,du=28+r()*22;acts.push(['Laufen','lauf',s,du,148+r()*12])}
+  acts.forEach(a=>{a.push(Math.round(clamp(a[3]/60*(a[4]-85)/6.2,2,17)*10)/10);a.push(Math.round(a[4]+18+r()*16))});
+  const sum=acts.reduce((t,a)=>t+a[5],0);
+  const str=Math.round(clamp(4.2+sum*.62+r()*1.6,4,20.6)*10)/10;
+  const lo=Math.round((5.5+rec*.085)*2)/2,hi=lo+3.5;
+  const kcal=1647+180+str*62+r()*140;
+  const steps=4200+acts.reduce((t,a)=>t+(a[1]=='gehen'||a[1]=='lauf'?a[3]*115:0),0)+r()*3500;
+  return cache[k]={d,r:rng(k*40503),need,bed,asleep,wakeMin,inBed,slp,hrv,rhr,rec,acts,str,lo,hi,kcal,steps,
+    resp:14.5+r()*1.3,spo2:95.8+r()*2,skin:33.3+r()*.9,eff:Math.round(asleep/inBed*100),
+    kons:Math.round(70+r()*22),stress:Math.round(1+r()*8),water:63.6+r()*1.2};
+}
+
+// Herzfrequenz für einen Tag (alle 2 Minuten)
+function hrCurve(D){
+  const r=rng(seedOf(D.d)*7919),wake=D.bed+D.inBed-1440,out=[];
+  for(let m=0;m<1440;m+=2){
+    const asleep=m<wake||m>D.bed;
+    let v=asleep?D.rhr+Math.sin(m/37)*2+r()*3:D.rhr+16+Math.sin(m/90)*5+r()*9;
+    D.acts.forEach(a=>{if(m>=a[2]&&m<=a[2]+a[3]){const k=Math.sin((m-a[2])/a[3]*Math.PI);v=a[4]-10+k*(a[6]-a[4]+6)+r()*6}});
+    out.push(v);
+  }
+  return out;
+}
+
+const recCol=v=>v>=67?['#16ec06','#0fbf5c']:v>=34?['#ffde00','#ffb800']:['#ff3b30','#ff6b5e'];
+let gid=0;
+function dial(id,frac,c1,c2,val,sub,size){
+  const s=size||120,r=s*.42,sw=s*(size?.045:.06),C=2*Math.PI*r,g='g'+(gid++);
+  const ticks=size?Array.from({length:60},(_,i)=>{const a=i/60*2*Math.PI-Math.PI/2,r1=r-sw*1.6,r2=r-sw*(i%5?1.25:.9);
+    return `<line x1="${s/2+Math.cos(a)*r1}" y1="${s/2+Math.sin(a)*r1}" x2="${s/2+Math.cos(a)*r2}" y2="${s/2+Math.sin(a)*r2}" stroke="rgba(255,255,255,${i%5?.08:.18})" stroke-width="1"/>`}).join(''):'';
+  $(id).setAttribute('viewBox',`0 0 ${s} ${s}`);
+  $(id).innerHTML=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
+    <filter id="${g}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${s*.02}"/></filter></defs>${ticks}
+    <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${sw}"/>
+    <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="url(#${g})" stroke-width="${sw}" stroke-linecap="round" opacity=".45" filter="url(#${g}f)" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 ${s/2} ${s/2})"/>
+    <circle class="arc" cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="url(#${g})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0 ${C}" data-len="${C*frac}" data-c="${C}" transform="rotate(-90 ${s/2} ${s/2})" style="transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)"/>
+    <text x="50%" y="${sub?'47%':'50%'}" text-anchor="middle" dominant-baseline="central" fill="#f5f5f7" font-size="${s*(size?.2:.22)}" font-weight="600" letter-spacing="-.04em">${val}</text>
+    ${sub?`<text x="50%" y="63%" text-anchor="middle" fill="rgba(245,245,247,.5)" font-size="${s*.052}" font-weight="600" letter-spacing=".16em">${sub}</text>`:''}`;
+}
+function animate(scope){(scope||document).querySelectorAll('.arc').forEach(a=>{a.style.strokeDasharray=`0 ${a.dataset.c}`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>a.style.strokeDasharray=`${a.dataset.len} ${a.dataset.c}`))})}
+function smooth(p){let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+  d+=` C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d}
+const kv=rows=>rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+const delta=(v,avg,unit,goodUp)=>{const d=Math.round(v-avg);if(!d)return['± 0 vs. Ø',''];const up=d>0;return[`${up?'↑':'↓'} ${Math.abs(d)} vs. Ø`,(up==goodUp)?'g':''];};
+
+let offset=0,wk='rec';
+function render(){
+  const base=new Date();base.setHours(12,0,0,0);
+  const day=addDays(base,-offset),D=dayData(day);
+  const past=Array.from({length:30},(_,i)=>dayData(addDays(day,i-29)));
+  const avg=k=>past.reduce((t,x)=>t+x[k],0)/30;
+  const ds=day.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+  $('today').textContent=offset==0?'Heute, '+ds:offset==1?'Gestern, '+ds:day.toLocaleDateString('de-DE',{weekday:'long'})+', '+ds;
+  $('next').disabled=offset==0;
+  const now=new Date();
+  $('upd').textContent=offset==0?'Aktualisiert '+clock(now.getHours()*60+now.getMinutes()-3):'Abgeschlossen';
+  const cyc=Math.round((day-new Date(2025,2,1,12))/864e5);
+  $('cyc').textContent='KERN · '+cyc+' ZYKLEN';
+
+  const rc=recCol(D.rec);
+  dial('d1',D.rec/100,rc[0],rc[1],D.rec+'%');
+  dial('d2',D.str/21,'#0093e7','#38c6ff',dec(D.str));
+  dial('d3',D.slp/100,'#7b8cff','#b9a6ff',D.slp+'%');
+  dial('h1',D.rec/100,rc[0],rc[1],D.rec+'%','ERHOLUNG',240);
+  dial('h2',D.str/21,'#0093e7','#38c6ff',dec(D.str),'BELASTUNG',240);
+  dial('h3',D.slp/100,'#7b8cff','#b9a6ff',D.slp+'%','SCHLAF',240);
+
+  const lvl=D.rec>=67?'Gut erholt.':D.rec>=34?'Mittlere Erholung.':'Niedrige Erholung.';
+  const pos=D.str<D.lo?`noch ${dec(D.lo-D.str)} bis zum optimalen Bereich.`:D.str>D.hi?`etwas über dem optimalen Bereich.`:`im optimalen Bereich.`;
+  $('msg').innerHTML=`${lvl} Ziel ${offset?'war':'heute'} <b>${dec(D.lo)} bis ${dec(D.hi)}</b> <em>— mit ${dec(D.str)} ${offset?'warst':'bist'} du ${pos}</em>`;
+  const h1=delta(D.hrv,avg('hrv'),'ms',true),h2=delta(D.rhr,avg('rhr'),'bpm',false);
+  $('oHrv').innerHTML=`${D.hrv}<small>ms</small>`;$('oHrvD').textContent=h1[0];$('oHrvD').className='d '+h1[1];
+  $('oRhr').innerHTML=`${D.rhr}<small>bpm</small>`;$('oRhrD').textContent=h2[0];$('oRhrD').className='d '+h2[1];
+  $('oKcal').textContent=th(D.kcal);
+  $('oWater').innerHTML=`${dec(D.water)}<small>%</small>`;
+
+  // Herzfrequenz
+  const hr=hrCurve(D),W=340,H=112,y=v=>H-(v-40)/140*H;
+  const hAvg=hr.reduce((a,b)=>a+b,0)/hr.length,hMax=Math.max(...hr);
+  $('hrSum').textContent=`Ø ${Math.round(hAvg)} · Max ${Math.round(hMax)}`;
+  const pts=[];for(let i=0;i<hr.length;i+=3)pts.push([i/(hr.length-1)*W,y(hr[i])]);
+  const dd=smooth(pts);
+  $('hrDay').innerHTML=`<defs><linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b5c" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/></linearGradient></defs>
+   ${[60,100,140,180].map(v=>`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 4"/><text x="${W}" y="${y(v)-4}" text-anchor="end" font-size="9" fill="rgba(245,245,247,.3)">${v}</text>`).join('')}
+   <path d="${dd} L${W},${H} L0,${H}Z" fill="url(#hf)"/><path d="${dd}" fill="none" stroke="#ff4d6a" stroke-width="1.4"/>
+   ${['00','06','12','18','24'].map((l,i)=>`<text x="${i*W/4}" y="${H+20}" text-anchor="${i?i==4?'end':'middle':'start'}" font-size="10" fill="rgba(245,245,247,.35)">${l}</text>`).join('')}`;
+
+  // Aktivitäten
+  const acts=[...D.acts].sort((a,b)=>b[2]-a[2]);
+  $('actN').textContent=acts.length;
+  $('acts').innerHTML=acts.map(a=>`<div class="it"><div class="ic"><svg viewBox="0 0 24 24">${ICON[a[1]]}</svg></div>
+    <div class="tx"><b>${a[0]}</b><span>${clock(a[2])} – ${clock(a[2]+a[3])} · Ø ${Math.round(a[4])} bpm</span></div><div class="sc">${dec(a[5])}</div></div>`).join('');
+
+  // Woche
+  const week=past.slice(-7);
+  const WK={rec:{f:x=>x.rec+'%',v:x=>x.rec,max:100,col:v=>recCol(v)[0],avg:'Ø '+Math.round(week.reduce((t,x)=>t+x.rec,0)/7)+' %'},
+    str:{f:x=>dec(x.str),v:x=>x.str,max:21,col:()=>'#1aa8f5',avg:'Ø '+dec(week.reduce((t,x)=>t+x.str,0)/7)},
+    slp:{f:x=>hm(x.asleep),v:x=>x.asleep/60,max:10,col:()=>'#8f94ff',avg:'Ø '+hm(week.reduce((t,x)=>t+x.asleep,0)/7)+' h'}};
+  const drawWeek=()=>{const o=WK[wk],Hh=110,bw=22,step=W/7;
+    $('week').innerHTML=`<line x1="0" x2="${W}" y1="${Hh}" y2="${Hh}" stroke="rgba(255,255,255,.08)"/>`+week.map((x,i)=>{const v=o.v(x),xx=i*step+(step-bw)/2,h=v/o.max*Hh,yy=Hh-h,last=i==6;
+      return `<rect x="${xx}" y="${Hh}" width="${bw}" height="0" rx="5" fill="${o.col(v)}" opacity="${last?1:.38}"><animate attributeName="y" to="${yy}" dur=".6s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/><animate attributeName="height" to="${h}" dur=".6s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/></rect>
+      <text x="${xx+bw/2}" y="${yy-7}" text-anchor="middle" font-size="10" font-weight="500" fill="${last?'#f5f5f7':'rgba(245,245,247,.45)'}">${o.f(x)}</text>
+      <text x="${xx+bw/2}" y="${Hh+22}" text-anchor="middle" font-size="11" fill="${last?'#f5f5f7':'rgba(245,245,247,.35)'}">${WD[x.d.getDay()]}</text>`}).join('');
+    $('wkAvg').textContent=o.avg};
+  drawWeek();
+  document.querySelectorAll('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.w==wk);b.onclick=()=>{wk=b.dataset.w;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x==b));drawWeek()}});
+
+  // Erholung
+  $('recSub').textContent=D.rec>=67?'Grüne Erholung · Bereit für Belastung':D.rec>=34?'Gelbe Erholung · Moderat belasten':'Rote Erholung · Ruhetag empfohlen';
+  const hv=past.map(x=>x.hrv),mn=40,mx=85,ha=avg('hrv');
+  const p=hv.map((v,i)=>[i/29*W,H-(v-mn)/(mx-mn)*H]),hd=smooth(p),ya=H-(ha-mn)/(mx-mn)*H,lc=recCol(D.rec)[0];
+  $('hrv').innerHTML=`<defs><linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16ec06" stop-opacity=".25"/><stop offset="1" stop-color="#16ec06" stop-opacity="0"/></linearGradient></defs>
+   <line x1="0" x2="${W}" y1="${ya}" y2="${ya}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"/><text x="0" y="${ya-6}" font-size="9" fill="rgba(245,245,247,.4)">Ø ${Math.round(ha)}</text>
+   <path d="${hd} L${W},${H} L0,${H}Z" fill="url(#vf)"/><path d="${hd}" fill="none" stroke="#16ec06" stroke-width="1.8"/>
+   <circle cx="${p[29][0]}" cy="${p[29][1]}" r="7" fill="${lc}" opacity=".2"/><circle cx="${p[29][0]}" cy="${p[29][1]}" r="3.5" fill="${lc}"/>
+   <text x="${p[29][0]-6}" y="${p[29][1]-12}" text-anchor="end" font-size="11" fill="#f5f5f7">${D.hrv} ms</text>
+   <text x="0" y="${H+20}" font-size="10" fill="rgba(245,245,247,.35)">${past[0].d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text>
+   <text x="${W}" y="${H+20}" text-anchor="end" font-size="10" fill="rgba(245,245,247,.35)">${offset?ds:'Heute'}</text>`;
+  $('recRows').innerHTML=kv([['HRV',D.hrv+' ms'],['Ruhepuls',D.rhr+' bpm'],['Atemfrequenz',dec(D.resp)+' rpm'],['Blutsauerstoff',dec(D.spo2)+' %'],['Hauttemperatur',dec(D.skin)+' °C']]);
+
+  // Belastung
+  $('strSub').textContent=`Optimal ${dec(D.lo)} – ${dec(D.hi)}`;
+  const Z=[['Z1','#6e6e78',.5],['Z2','#38c6ff',.6],['Z3','#16ec06',.7],['Z4','#ffb800',.8],['Z5','#ff3b30',.9]].map(z=>[...z,0]);
+  hr.forEach(v=>{const f=v/MAXHR;for(let i=4;i>=0;i--)if(f>=Z[i][2]){Z[i][3]+=2;break}});
+  const zmax=Math.max(...Z.map(z=>z[3]),1);
+  $('zones').innerHTML=Z.map(z=>`<div class="zone"><span>${z[0]}</span><i><b style="width:${z[3]/zmax*100}%;background:${z[1]}"></b></i><em>${hm(z[3])}</em></div>`).join('');
+  $('strRows').innerHTML=kv([['Ø Herzfrequenz',Math.round(hAvg)+' bpm'],['Max. Herzfrequenz',Math.round(hMax)+' bpm'],['Aktive Kalorien',th(D.kcal-1647)+' kcal'],['Kalorien gesamt',th(D.kcal)+' kcal'],['Schritte',th(D.steps)]]);
+
+  // Schlaf
+  dial('h3',D.slp/100,'#7b8cff','#b9a6ff',D.slp+'%','SCHLAF',240);
+  $('slpSub').textContent=`${hm(D.asleep)} h von ${hm(D.need)} h Bedarf`;
+  const sr=rng(seedOf(D.d)*104729),seq=[[0,4+sr()*8]];
+  for(let c=0;c<5;c++){seq.push([2,18+sr()*14]);const deep=Math.max(0,42-c*11+sr()*10);if(deep>4)seq.push([3,deep]);seq.push([2,8+sr()*10]);seq.push([1,10+c*6+sr()*8]);if(sr()<.55)seq.push([0,2+sr()*5])}
+  const wakeSum0=seq.filter(s=>s[0]==0).reduce((t,s)=>t+s[1],0),slSum0=seq.filter(s=>s[0]).reduce((t,s)=>t+s[1],0);
+  seq.forEach(s=>s[1]*=s[0]?D.asleep/slSum0:D.wakeMin/wakeSum0);
+  const L={0:['Wach','#e8e8ee'],1:['REM','#b9a6ff'],2:['Leicht','#6f7cff'],3:['Tief','#3d3fd6']};
+  let x=0,s='',prev=null;const rowH=22,top=4,tot=D.inBed;
+  for(let l=0;l<4;l++)s+=`<line x1="0" x2="${W}" y1="${top+l*rowH+rowH/2}" y2="${top+l*rowH+rowH/2}" stroke="rgba(255,255,255,.05)"/>`;
+  seq.forEach(([lv,m])=>{const w=m/tot*W,yy=top+lv*rowH+rowH/2;
+    if(prev!==null)s+=`<line x1="${x}" x2="${x}" y1="${top+prev*rowH+rowH/2}" y2="${yy}" stroke="rgba(255,255,255,.18)"/>`;
+    s+=`<rect x="${x}" y="${yy-5}" width="${Math.max(w,1.5)}" height="10" rx="3" fill="${L[lv][1]}"/>`;x+=w;prev=lv});
+  const ticks=[D.bed,D.bed+tot*.25,D.bed+tot*.5,D.bed+tot*.75,D.bed+tot];
+  ticks.forEach((t,i)=>s+=`<text x="${i/4*W}" y="${top+4*rowH+20}" text-anchor="${i?i==4?'end':'middle':'start'}" font-size="10" fill="rgba(245,245,247,.35)">${clock(t)}</text>`);
+  $('hyp').innerHTML=s;
+  $('slpWin').textContent=`${clock(D.bed)} – ${clock(D.bed+tot)}`;
+  const st={};seq.forEach(([l,m])=>st[l]=(st[l]||0)+m);
+  const fix=Math.round(D.asleep)-[1,2,3].reduce((t,l)=>t+Math.round(st[l]||0),0);st[2]=(st[2]||0)+fix;
+  $('leg').innerHTML=[0,1,2,3].map(l=>`<div><i style="background:${L[l][1]}"></i>${L[l][0]}<b>${hm(Math.round(st[l]||0))}</b></div>`).join('');
+  const nd=dayData(addDays(day,1));
+  $('slpRows').innerHTML=kv([['Zeit im Bett',hm(D.inBed)+' h'],['Effizienz',D.eff+' %'],['Konstanz',D.kons+' %'],['Schlafstress',D.stress+' %'],['Empfohlene Bettzeit',clock(nd.bed+nd.inBed-nd.need-25)]]);
+
+  // Profil
+  $('bodyT').textContent=(offset?ds+' ':'Heute ')+clock(D.bed+D.inBed+4);
+  $('avg30').innerHTML=[['Erholung',Math.round(avg('rec'))+'<small>%</small>'],['Belastung',dec(avg('str'))],['Schlaf',hm(avg('asleep'))]]
+    .map(a=>`<div class="stat" style="padding-top:0"><div class="lab">${a[0]}</div><div class="v">${a[1]}</div></div>`).join('');
+  bodyComp(D);
+  animate();
+}
+
+function bodyComp(D){
+  const fat=9.0,water=D.water,parts=[['Muskeln','#16ec06',48.1],['Körperfett','#ffb800',fat],['Knochen','#e8e8ee',4.8],['Sonstiges','#3a3a42',100-48.1-fat-4.8]];
+  const r=52,sw=12,C=2*Math.PI*r,gap=2.5;let off=0,h='';
+  parts.forEach(p=>{const Ln=p[2]/100*C;h+=`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${p[1]}" stroke-width="${sw}" stroke-dasharray="${Math.max(Ln-gap,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 66 66)"/>`;off+=Ln});
+  h+=`<text x="66" y="62" text-anchor="middle" dominant-baseline="central" fill="#f5f5f7" font-size="26" font-weight="600" letter-spacing="-.04em">${dec(fat)}%</text>
+      <text x="66" y="84" text-anchor="middle" fill="rgba(245,245,247,.5)" font-size="8.5" font-weight="600" letter-spacing=".14em">KÖRPERFETT</text>`;
+  $('compRing').setAttribute('viewBox','0 0 132 132');$('compRing').innerHTML=h;
+  $('compLeg').innerHTML=parts.map(p=>`<div><i style="background:${p[1]}"></i>${p[0]}<b>${dec(p[2])} %</b></div>`).join('');
+  const rows=[['Körperfett',fat,'%','5,9 kg',0,40,8,20],['Skelettmuskulatur',48.1,'%','31,3 kg',30,60,40,52],
+    ['Körperwasser',water,'%',dec(water*.65)+' l',45,75,55,65],['Protein',19.4,'%','12,6 kg',10,25,16,20],
+    ['Knochenmasse',4.8,'%','3,1 kg',2,7,3.5,5.5],['Viszerales Fett',3,'','Level',1,20,1,9]];
+  $('compRows').innerHTML=rows.map(r=>{const pc=v=>((v-r[4])/(r[5]-r[4])*100)+'%';
+    return `<div class="cr"><div class="h"><span>${r[0]}</span><b>${r[2]?dec(r[1]):r[1]}${r[2]?' '+r[2]:''}<small>${r[3]}</small></b></div>
+      <div class="rng" style="--a:${pc(r[6])};--b:${pc(r[7])};--p:${pc(r[1])}"><i></i></div>
+      <div class="sc2"><span>Niedrig</span><span>Normal</span><span>Hoch</span></div></div>`}).join('')+
+    `<div class="cr"><div class="h"><span>Fettfreie Masse</span><b>59,1 kg</b></div></div><div class="cr"><div class="h"><span>Grundumsatz</span><b>1.647 kcal</b></div></div>`;
+}
+
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));scrollTo(0,0);animate($('s-'+id))}
+document.querySelectorAll('[data-go]').forEach(e=>e.addEventListener('click',()=>go(e.dataset.go)));
+$('prev').onclick=()=>{offset++;render()};
+$('next').onclick=()=>{if(offset>0){offset--;render()}};
+render();
+// um Mitternacht automatisch auf den neuen Tag springen
+let lastDay=new Date().getDate();
+setInterval(()=>{const n=new Date().getDate();if(n!=lastDay){lastDay=n;offset=0;render()}},60000);
+}
+</script>
+</body>
+</html>
