@@ -16,7 +16,7 @@
 :root{
   --bg:#000;--s1:#101012;--s2:#1a1a1d;--s3:#242428;--hair:rgba(255,255,255,.06);
   --t1:#f5f5f7;--t2:rgba(235,235,245,.6);--t3:rgba(235,235,245,.3);
-  --green:#30d158;--yellow:#ffd60a;--red:#ff453a;--blue:#0a84ff;--cyan:#64d2ff;--violet:#8e8cff;--lilac:#bf9bff;--pink:#ff375f;
+  --green:#5fbf8a;--yellow:#d9b85c;--red:#d9695f;--blue:#6f9fd8;--cyan:#8fb8d9;--violet:#9b97e0;--lilac:#b3abe6;--pink:#d9707f;
   --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
   --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,Inter,sans-serif;
 }
@@ -38,8 +38,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .datep button:disabled{opacity:.2}
 .datep svg{width:14px;height:14px;fill:none;stroke:var(--t1);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .datep span{font-size:14px;font-weight:600;padding:0 6px;white-space:nowrap}
-.me{width:36px;height:36px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--green),var(--cyan),var(--violet),var(--green))}
-.me i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#1c1c1f;border:2px solid #000;font:600 12px var(--sf);font-style:normal}
+.me{width:36px;height:36px;border-radius:50%;padding:0;background:#2a2a2d}
+.me i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2a2a2d;color:var(--t2);font:600 12px var(--sf);font-style:normal}
 h1{font:700 34px/1.1 var(--sf);letter-spacing:-.025em;margin:6px 0 2px}
 .sub1{font-size:15px;color:var(--t2);margin-bottom:6px}
 h2{font:600 20px/1.2 var(--sf);letter-spacing:-.02em;margin:30px 4px 12px;display:flex;justify-content:space-between;align-items:baseline}
@@ -52,7 +52,7 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 
 /* Ringe */
 .hero{padding:26px 10px 22px;margin-top:14px}
-.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:radial-gradient(50% 50% at 50% 50%,var(--glow,rgba(48,209,88,.16)),transparent 70%);pointer-events:none}
+.hero::before{display:none;content:"";position:absolute;inset:-40% -20% auto;height:120%;background:radial-gradient(50% 50% at 50% 50%,var(--glow,rgba(48,209,88,.16)),transparent 70%);pointer-events:none}
 .rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
 .ring{text-align:center;cursor:pointer}
 .ring svg{width:100%;max-width:104px;aspect-ratio:1;display:block;margin:0 auto}
@@ -63,8 +63,8 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 .lead em{font-style:normal;color:var(--t2)}
 .target{margin-top:18px}
 .track{position:relative;height:8px;border-radius:4px;background:var(--s3)}
-.track .zone{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,rgba(10,132,255,.55),rgba(100,210,255,.55))}
-.track .pin{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.4)}
+.track .zone{position:absolute;top:0;bottom:0;border-radius:4px;background:rgba(111,159,216,.45)}
+.track .pin{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--t1);transform:translateX(-50%)}
 .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:9px}
 
 /* Kacheln */
@@ -76,9 +76,9 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 .tile .v small{font:500 13px var(--sf);color:var(--t2);margin-left:3px;letter-spacing:0}
 .tile .row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:10px}
 .tile .sp{width:58%;height:28px}
-.chip{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:999px;background:var(--s3);color:var(--t2);white-space:nowrap}
-.chip.good{background:rgba(48,209,88,.14);color:var(--green)}
-.chip.bad{background:rgba(255,69,58,.14);color:var(--red)}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;padding:0;background:none;color:var(--t3);white-space:nowrap}
+.chip.good{background:none;color:var(--green);padding-left:0}
+.chip.bad{background:none;color:var(--red);padding-left:0}
 
 /* Diagramme */
 .chart{position:relative}
@@ -91,13 +91,13 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 .list .it{display:flex;align-items:center;gap:13px;padding:12px 0}
 .list .it+.it{border-top:1px solid var(--hair)}
 .list .it:first-child{padding-top:0}.list .it:last-child{padding-bottom:0}
-.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(10,132,255,.14)}
-.ico svg{width:21px;height:21px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--s2)}
+.ico svg{width:21px;height:21px;fill:none;stroke:var(--t2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .list .tx{flex:1}
 .list .tx b{display:block;font-size:16px;font-weight:600;letter-spacing:-.015em}
 .list .tx span{font-size:13px;color:var(--t2)}
 .list .sc{text-align:right}
-.list .sc .n{font-size:22px;color:var(--cyan);display:block;line-height:1.1}
+.list .sc .n{font-size:22px;color:var(--t1);display:block;line-height:1.1}
 .list .sc span{font-size:11px;color:var(--t3)}
 
 .group{background:var(--s1);border-radius:22px;padding:0 18px}
@@ -107,7 +107,7 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 
 .seg{display:flex;background:var(--s2);border-radius:11px;padding:2px;margin-bottom:18px}
 .seg button{flex:1;height:32px;border-radius:9px;font-size:13px;font-weight:600;color:var(--t2);transition:background .2s,color .2s}
-.seg button.on{background:#3a3a3e;color:var(--t1);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.seg button.on{background:#333336;color:var(--t1)}
 
 /* Detailseiten */
 .big{display:flex;flex-direction:column;align-items:center;padding:24px 0 26px;margin-top:10px}
@@ -141,7 +141,7 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 /* Profil */
 .pro{display:flex;flex-direction:column;align-items:center;padding:20px 0 6px}
 .pro .me{width:92px;height:92px;padding:3px}
-.pro .me i{font-size:30px;border-width:3px}
+.pro .me i{font-size:30px}
 .pro h3{font:700 24px var(--sf);letter-spacing:-.02em;margin-top:14px}
 .pro p{font-size:14px;color:var(--t2);margin-top:2px}
 .comp{display:flex;align-items:center;gap:20px}
@@ -156,14 +156,14 @@ h2 small{font:500 14px var(--sf);color:var(--t3);letter-spacing:0}
 .cr .h b{font-weight:600}.cr .h b small{color:var(--t3);font-weight:500;font-size:13px;margin-left:6px}
 .rng{position:relative;height:6px;border-radius:3px;margin:13px 0 0;display:flex;gap:2px}
 .rng u{flex:var(--w);border-radius:3px;background:var(--s3)}
-.rng u.ok{background:rgba(48,209,88,.5)}
+.rng u.ok{background:rgba(95,191,138,.45)}
 .rng i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--s1);transform:translate(-50%,-50%);left:var(--p)}
 
 /* Leiste */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;
   width:calc(100% - 28px);max-width:420px;height:66px;border-radius:33px;padding:5px;display:flex;
   background:rgba(30,30,33,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),0 10px 40px rgba(0,0,0,.6)}
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)}
 nav button{flex:1;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--t2);transition:background .25s,color .25s}
 nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--t1);background:rgba(255,255,255,.1)}
@@ -298,7 +298,7 @@ const clock=min=>{min=((Math.round(min)%1440)+1440)%1440;return String(Math.floo
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MAXHR=196,W=340;
-const C={green:'#30d158',yellow:'#ffd60a',red:'#ff453a',blue:'#0a84ff',cyan:'#64d2ff',violet:'#8e8cff',lilac:'#bf9bff',pink:'#ff375f'};
+const C={green:'#5fbf8a',yellow:'#d9b85c',red:'#d9695f',blue:'#6f9fd8',cyan:'#8fb8d9',violet:'#9b97e0',lilac:'#b3abe6',pink:'#d9707f'};
 
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -369,18 +369,17 @@ function hrCurve(D){
   return out;
 }
 
-const recCol=v=>v>=67?[C.green,'#7ee89a']:v>=34?[C.yellow,'#ffe873']:[C.red,'#ff8a80'];
+const recCol=v=>v>=67?[C.green,C.green]:v>=34?[C.yellow,C.yellow]:[C.red,C.red];
 let gid=0;
 function dial(id,frac,c1,c2,val,sub,big){
-  const s=200,sw=big?13:19,r=(s-sw)/2-(big?14:2),Cc=2*Math.PI*r,g='g'+(gid++);
-  const ticks=big?Array.from({length:84},(_,i)=>{const a=i/84*2*Math.PI-Math.PI/2,r1=s/2-3,r2=s/2-(i%7?6:9);
+  const s=200,sw=big?9:14,r=(s-sw)/2-(big?14:2),Cc=2*Math.PI*r,g='g'+(gid++);
+  const ticks=false?Array.from({length:84},(_,i)=>{const a=i/84*2*Math.PI-Math.PI/2,r1=s/2-3,r2=s/2-(i%7?6:9);
     return `<line x1="${s/2+Math.cos(a)*r1}" y1="${s/2+Math.sin(a)*r1}" x2="${s/2+Math.cos(a)*r2}" y2="${s/2+Math.sin(a)*r2}" stroke="rgba(255,255,255,${i%7?.08:.2})" stroke-width="1.2" stroke-linecap="round"/>`}).join(''):'';
   const el=$(id);el.setAttribute('viewBox',`0 0 ${s} ${s}`);
   el.innerHTML=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset=".6" stop-color="${c1}"/></linearGradient>
     <filter id="${g}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>${ticks}
-    <circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${sw}"/>
-    <circle class="arc" cx="100" cy="100" r="${r}" fill="none" stroke="${c1}" stroke-width="${sw}" stroke-linecap="round" opacity=".35" filter="url(#${g}f)" stroke-dasharray="0 ${Cc}" data-len="${Cc*frac}" data-c="${Cc}" transform="rotate(-90 100 100)"/>
-    <circle class="arc" cx="100" cy="100" r="${r}" fill="none" stroke="url(#${g})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0 ${Cc}" data-len="${Cc*frac}" data-c="${Cc}" transform="rotate(-90 100 100)"/>
+    <circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${sw}"/>
+    <circle class="arc" cx="100" cy="100" r="${r}" fill="none" stroke="${c1}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0 ${Cc}" data-len="${Cc*frac}" data-c="${Cc}" transform="rotate(-90 100 100)"/>
     <text x="100" y="${sub?90:101}" text-anchor="middle" dominant-baseline="central" fill="#f5f5f7" font-family="ui-rounded,'SF Pro Rounded',-apple-system,Inter,sans-serif" font-size="${big?50:46}" font-weight="600" letter-spacing="-1.5">${val}</text>
     ${sub?`<text x="100" y="134" text-anchor="middle" fill="rgba(235,235,245,.55)" font-family="-apple-system,Inter,sans-serif" font-size="13" font-weight="500">${sub}</text>`:''}`;
 }
@@ -391,10 +390,10 @@ function smooth(p){let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;for(let 
 function spark(vals,col){const mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||1;
   const p=vals.map((v,i)=>[i/(vals.length-1)*100,24-(v-mn)/rg*20]),l=p[p.length-1],g='s'+(gid++);
   return `<svg class="sp" viewBox="0 0 100 28" preserveAspectRatio="none"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <path d="${smooth(p)} L100,28 L0,28Z" fill="url(#${g})"/><path d="${smooth(p)}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+    <path d="${smooth(p)}" fill="none" stroke="${col}" stroke-width="1.4" opacity=".8" vector-effect="non-scaling-stroke"/></svg>`}
 function chip(v,avg,unit,goodUp,dg=0){const d=+(v-avg).toFixed(dg);if(Math.abs(d)<(dg?.1:1))return `<span class="chip">Normal</span>`;
   const up=d>0;return `<span class="chip ${up==goodUp?'good':'bad'}">${up?'+':'−'}${dg?dec(Math.abs(d),dg):Math.abs(d)} ${unit}</span>`}
-function tile(t){return `<div class="tile ${t.go?'tap':''}" ${t.go?`data-go="${t.go}"`:''}><div class="k"><svg viewBox="0 0 24 24" style="stroke:${t.c}">${SVGI[t.i]}</svg>${t.k}</div>
+function tile(t){return `<div class="tile ${t.go?'tap':''}" ${t.go?`data-go="${t.go}"`:''}><div class="k"><svg viewBox="0 0 24 24" style="stroke:var(--t3)">${SVGI[t.i]}</svg>${t.k}</div>
   <div class="v n">${t.v}${t.u?`<small>${t.u}</small>`:''}</div><div class="row">${t.chip||'<span></span>'}${t.sp?spark(t.sp,t.c):''}</div></div>`}
 
 // Interaktives Liniendiagramm
@@ -416,7 +415,7 @@ function render(){
   $('dlab').textContent=offset==0?'Heute':offset==1?'Gestern':WD[day.getDay()]+', '+ds;
   $('next').disabled=offset==0;
   const rc=recCol(D.rec);
-  $('heroCard').style.setProperty('--glow',rc[0]+'2e');
+  
 
   // Ringe
   dial('d1',D.rec/100,rc[0],rc[1],D.rec+'%');
@@ -434,7 +433,7 @@ function render(){
     {k:'HRV',i:'hrv',c:C.green,v:D.hrv,u:'ms',chip:chip(D.hrv,avg('hrv'),'ms',true),sp:wk7.map(x=>x.hrv),go:'erholung'},
     {k:'Ruhepuls',i:'heart',c:C.pink,v:D.rhr,u:'bpm',chip:chip(D.rhr,avg('rhr'),'bpm',false),sp:wk7.map(x=>x.rhr),go:'erholung'},
     {k:'Atemfrequenz',i:'lung',c:C.cyan,v:dec(D.resp),u:'/min',chip:chip(D.resp,avg('resp'),'',false,1).replace(' </span>','</span>'),sp:wk7.map(x=>x.resp),go:'erholung'},
-    {k:'Kalorien',i:'flame',c:'#ff9f0a',v:th(D.kcal),u:'kcal',chip:'<span class="chip">Gesamt</span>',sp:wk7.map(x=>x.kcal),go:'belastung'}].map(tile).join('');
+    {k:'Kalorien',i:'flame',c:'#d9a35c',v:th(D.kcal),u:'kcal',chip:'<span class="chip">Gesamt</span>',sp:wk7.map(x=>x.kcal),go:'belastung'}].map(tile).join('');
 
   // Herzfrequenz
   const hr=hrCurve(D),H=122,y=v=>H-(v-40)/150*H;
@@ -444,10 +443,10 @@ function render(){
   const setHr=i=>{if(i<0){$('hrV').textContent=`${Math.round(hMin)}–${Math.round(hMax)}`;$('hrL').textContent='bpm Spanne · Ø '+Math.round(hAvg)}
     else{$('hrV').textContent=Math.round(hr[i*3]);$('hrL').textContent='bpm um '+clock(i*6)}};
   setHr(-1);
-  $('hrDay').innerHTML=`<defs><linearGradient id="hrs" gradientUnits="userSpaceOnUse" x1="0" y1="${y(180)}" x2="0" y2="${y(50)}"><stop offset="0" stop-color="${C.red}"/><stop offset=".35" stop-color="#ff9f0a"/><stop offset=".6" stop-color="${C.pink}"/><stop offset="1" stop-color="#ff6b8a"/></linearGradient>
-     <linearGradient id="hrf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.pink}" stop-opacity=".28"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></linearGradient></defs>
+  $('hrDay').innerHTML=`<defs><linearGradient id="hrs" gradientUnits="userSpaceOnUse" x1="0" y1="${y(180)}" x2="0" y2="${y(50)}"><stop offset="0" stop-color="${C.red}"/><stop offset=".35" stop-color="#d9a35c"/><stop offset=".6" stop-color="${C.pink}"/><stop offset="1" stop-color="#ff6b8a"/></linearGradient>
+     <linearGradient id="hrf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.pink}" stop-opacity=".1"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></linearGradient></defs>
    ${[60,100,140,180].map(v=>`<line x1="0" x2="${W-26}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${W}" y="${y(v)+3.5}" text-anchor="end" font-size="10" fill="rgba(235,235,245,.3)">${v}</text>`).join('')}
-   <path d="${dd} L${W},${H} L0,${H}Z" fill="url(#hrf)"/><path d="${dd}" fill="none" stroke="url(#hrs)" stroke-width="1.6" stroke-linejoin="round"/>
+   <path d="${dd} L${W},${H} L0,${H}Z" fill="url(#hrf)"/><path d="${dd}" fill="none" stroke="${C.pink}" stroke-width="1.3" stroke-linejoin="round"/>
    ${['0 Uhr','6','12','18','24'].map((l,i)=>`<text x="${i*W/4}" y="${H+22}" text-anchor="${i?i==4?'end':'middle':'start'}" font-size="11" fill="rgba(235,235,245,.3)">${l}</text>`).join('')}`;
   interact($('hrDay'),pts,setHr);
 
@@ -461,7 +460,7 @@ function render(){
 
   // Körper
   $('bodyTiles').innerHTML=[
-    {k:'Körperfett',i:'body',c:'#ff9f0a',v:'9,0',u:'%',chip:'<span class="chip good">−0,4 %</span>',sp:[9.6,9.5,9.4,9.4,9.3,9.2,9.1,9.0],go:'profil'},
+    {k:'Körperfett',i:'body',c:'#d9a35c',v:'9,0',u:'%',chip:'<span class="chip good">−0,4 %</span>',sp:[9.6,9.5,9.4,9.4,9.3,9.2,9.1,9.0],go:'profil'},
     {k:'Muskelmasse',i:'muscle',c:C.green,v:'48,1',u:'%',chip:'<span class="chip good">+0,6 %</span>',sp:[47.5,47.6,47.6,47.8,47.9,47.9,48.0,48.1],go:'profil'}].map(tile).join('');
 
   // Trends
@@ -488,10 +487,10 @@ function render(){
   const setHv=i=>{if(i<0){$('hvV').textContent=D.hrv+' ms';$('hvL').textContent='Ø 30 Tage '+Math.round(ha)+' ms'}
     else{$('hvV').textContent=hv[i]+' ms';$('hvL').textContent=past[i].d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}};
   setHv(-1);
-  $('hrv').innerHTML=`<defs><linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.green}" stop-opacity=".25"/><stop offset="1" stop-color="${C.green}" stop-opacity="0"/></linearGradient></defs>
+  $('hrv').innerHTML=`<defs><linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.green}" stop-opacity=".08"/><stop offset="1" stop-color="${C.green}" stop-opacity="0"/></linearGradient></defs>
    <line x1="0" x2="${W}" y1="${ya}" y2="${ya}" stroke="rgba(255,255,255,.25)" stroke-dasharray="2 4"/>
    <path d="${hd} L${W},${H} L0,${H}Z" fill="url(#vf)"/><path d="${hd}" fill="none" stroke="${C.green}" stroke-width="2" stroke-linejoin="round"/>
-   <circle cx="${hp[29][0]}" cy="${hp[29][1]}" r="9" fill="${C.green}" opacity=".18"/><circle cx="${hp[29][0]}" cy="${hp[29][1]}" r="4" fill="${C.green}"/>
+   <circle cx="${hp[29][0]}" cy="${hp[29][1]}" r="4" fill="${C.green}"/>
    <text x="0" y="${H+22}" font-size="11" fill="rgba(235,235,245,.3)">${past[0].d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text>
    <text x="${W}" y="${H+22}" text-anchor="end" font-size="11" fill="rgba(235,235,245,.3)">${offset?ds:'Heute'}</text>`;
   interact($('hrv'),hp,setHv);
@@ -500,14 +499,14 @@ function render(){
     {k:'Ruhepuls',i:'heart',c:C.pink,v:D.rhr,u:'bpm',chip:chip(D.rhr,avg('rhr'),'bpm',false),sp:wk7.map(x=>x.rhr)},
     {k:'Atemfrequenz',i:'lung',c:C.cyan,v:dec(D.resp),u:'/min',chip:'<span class="chip">Normal</span>',sp:wk7.map(x=>x.resp)},
     {k:'Blutsauerstoff',i:'drop',c:'#5e9bff',v:dec(D.spo2),u:'%',chip:'<span class="chip">Normal</span>',sp:wk7.map(x=>x.spo2)},
-    {k:'Hauttemperatur',i:'temp',c:'#ff9f0a',v:dec(D.skin),u:'°C',chip:chip(D.skin,avg('skin'),'°C',true,1).replace('good','').replace('bad',''),sp:wk7.map(x=>x.skin)},
+    {k:'Hauttemperatur',i:'temp',c:'#d9a35c',v:dec(D.skin),u:'°C',chip:chip(D.skin,avg('skin'),'°C',true,1).replace('good','').replace('bad',''),sp:wk7.map(x=>x.skin)},
     {k:'Schlafleistung',i:'bed',c:C.violet,v:D.slp,u:'%',chip:chip(D.slp,avg('slp'),'%',true),sp:wk7.map(x=>x.slp),go:'schlaf'}].map(tile).join('');
 
   // Belastung
   dial('h2',D.str/21,C.blue,C.cyan,dec(D.str),'Belastung',1);
   $('strSt').textContent=D.str<D.lo?'Unter dem Ziel':D.str>D.hi?'Über dem Ziel':'Im optimalen Bereich';
   $('strTx').textContent=`Optimal für ${offset?'diesen Tag':'heute'} sind ${dec(D.lo)} bis ${dec(D.hi)}, abhängig von deiner Erholung.`;
-  const Z=[['Zone 1','50 bis 60 %','#8e8e93',.5],['Zone 2','60 bis 70 %',C.cyan,.6],['Zone 3','70 bis 80 %',C.green,.7],['Zone 4','80 bis 90 %','#ff9f0a',.8],['Zone 5','über 90 %',C.red,.9]].map(z=>[...z,0]);
+  const Z=[['Zone 1','50 bis 60 %','#6b6b70',.5],['Zone 2','60 bis 70 %',C.cyan,.6],['Zone 3','70 bis 80 %',C.green,.7],['Zone 4','80 bis 90 %',C.yellow,.8],['Zone 5','über 90 %',C.red,.9]].map(z=>[...z,0]);
   hr.forEach(v=>{const f=v/MAXHR;for(let i=4;i>=0;i--)if(f>=Z[i][3]){Z[i][4]+=2;break}});
   const zt=Z.reduce((t,z)=>t+z[4],0)||1;
   $('zbar').innerHTML=Z.filter(z=>z[4]).map(z=>`<div style="flex:${z[4]};background:${z[2]}"></div>`).join('');
@@ -515,7 +514,7 @@ function render(){
   $('strTiles').innerHTML=[
     {k:'Ø Herzfrequenz',i:'heart',c:C.pink,v:Math.round(hAvg),u:'bpm'},
     {k:'Max. Herzfrequenz',i:'heart',c:C.red,v:Math.round(hMax),u:'bpm'},
-    {k:'Aktive Kalorien',i:'flame',c:'#ff9f0a',v:th(D.kcal-1647),u:'kcal'},
+    {k:'Aktive Kalorien',i:'flame',c:'#d9a35c',v:th(D.kcal-1647),u:'kcal'},
     {k:'Schritte',i:'steps',c:C.cyan,v:th(D.steps),sp:wk7.map(x=>x.steps)}].map(tile).join('');
 
   // Schlaf
@@ -526,7 +525,7 @@ function render(){
   for(let c=0;c<5;c++){seq.push([2,18+sr()*14]);const deep=Math.max(0,42-c*11+sr()*10);if(deep>4)seq.push([3,deep]);seq.push([2,8+sr()*10]);seq.push([1,10+c*6+sr()*8]);if(sr()<.55)seq.push([0,2+sr()*5])}
   const w0=seq.filter(s=>s[0]==0).reduce((t,s)=>t+s[1],0),s0=seq.filter(s=>s[0]).reduce((t,s)=>t+s[1],0);
   seq.forEach(s=>s[1]*=s[0]?D.asleep/s0:D.wakeMin/w0);
-  const L={0:['Wach','#f2f2f7'],1:['REM','#bf9bff'],2:['Leicht','#7d84ff'],3:['Tief','#4a3fd9']};
+  const L={0:['Wach','#d8d8de'],1:['REM','#b3abe6'],2:['Leicht','#8a87cf'],3:['Tief','#5a56a8']};
   const lx=46,PW=W-lx,rowH=24,tot=D.inBed;let x=lx,s='',prev=null;
   for(let l=0;l<4;l++){const yy=l*rowH+rowH/2;s+=`<text x="0" y="${yy+4}" font-size="11" fill="rgba(235,235,245,.4)">${L[l][0]}</text><line x1="${lx}" x2="${W}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.05)"/>`}
   seq.forEach(([lv,m])=>{const w=m/tot*PW,yy=lv*rowH+rowH/2;
@@ -542,14 +541,14 @@ function render(){
     {k:'Zeit im Bett',i:'bed',c:C.violet,v:hm(D.inBed),u:'h'},
     {k:'Effizienz',i:'target',c:C.lilac,v:D.eff,u:'%',sp:wk7.map(x=>x.eff)},
     {k:'Konstanz',i:'clock',c:C.cyan,v:D.kons,u:'%',sp:wk7.map(x=>x.kons)},
-    {k:'Schlafstress',i:'wave',c:'#ff9f0a',v:D.stress,u:'%'}].map(tile).join('');
+    {k:'Schlafstress',i:'wave',c:'#d9a35c',v:D.stress,u:'%'}].map(tile).join('');
   const nd=dayData(addDays(day,1)),bel=clamp(Math.round((D.str-8)*2.5),0,30),baseN=455,debt=Math.max(0,Math.round(nd.need-baseN-bel)),totN=baseN+bel+debt;
   const rb=nd.wakeT-totN-20;
   $('need').innerHTML=`<div class="tot"><div><span>Schlafbedarf</span><div class="n">${hm(totN)} h</div></div><div style="text-align:right"><span>Ins Bett um</span><div class="n" style="color:var(--lilac)">${clock(rb)}</div></div></div>
-    <div class="stack"><div style="flex:${baseN};background:${C.violet}"></div><div style="flex:${bel||.001};background:${C.cyan}"></div><div style="flex:${debt||.001};background:#ff9f0a"></div></div>
+    <div class="stack"><div style="flex:${baseN};background:${C.violet}"></div><div style="flex:${bel||.001};background:${C.cyan}"></div><div style="flex:${debt||.001};background:#d9a35c"></div></div>
     <div class="nl"><span><i style="background:${C.violet}"></i>Grundbedarf</span><b>${hm(baseN)} h</b></div>
     <div class="nl"><span><i style="background:${C.cyan}"></i>Durch Belastung</span><b>+${bel} min</b></div>
-    <div class="nl"><span><i style="background:#ff9f0a"></i>Schlafschuld</span><b>+${debt} min</b></div>
+    <div class="nl"><span><i style="background:#d9a35c"></i>Schlafschuld</span><b>+${debt} min</b></div>
     <div class="nl"><span><i style="background:transparent"></i>Wecker</span><b>${clock(nd.wakeT)}</b></div>`;
 
   // Profil
@@ -568,7 +567,7 @@ function render(){
 }
 
 function bodyComp(D){
-  const fat=9.0,parts=[['Muskeln',C.green,48.1],['Körperfett','#ff9f0a',fat],['Knochen','#e5e5ea',4.8],['Sonstiges','#3a3a3f',100-48.1-fat-4.8]];
+  const fat=9.0,parts=[['Muskeln',C.green,48.1],['Körperfett','#d9a35c',fat],['Knochen','#e5e5ea',4.8],['Sonstiges','#3a3a3f',100-48.1-fat-4.8]];
   const r=54,sw=14,Cc=2*Math.PI*r,gap=3;let off=0,h='';
   parts.forEach(p=>{const Ln=p[2]/100*Cc;h+=`<circle cx="64" cy="64" r="${r}" fill="none" stroke="${p[1]}" stroke-width="${sw}" stroke-dasharray="${Math.max(Ln-gap,0)} ${Cc}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;off+=Ln});
   h+=`<text x="64" y="61" text-anchor="middle" dominant-baseline="central" fill="#f5f5f7" font-family="ui-rounded,'SF Pro Rounded',-apple-system,Inter,sans-serif" font-size="27" font-weight="600" letter-spacing="-1">${dec(fat)}%</text>
