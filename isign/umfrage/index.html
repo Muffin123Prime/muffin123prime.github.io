@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>iSign · Umfrage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iSign Umfrage">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/InterDisplay-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/InterDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"InterD";src:url(fonts/InterDisplay-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"InterD";src:url(fonts/InterDisplay-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"InterD";src:url(fonts/InterDisplay-Bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--ink:#1d1d1f;--mut:#6e6e73;--soft:#a1a1a6;--line:#d2d2d7;--bg:#f5f5f7;--a1:#2f7bff;--a2:#22b8f0;--yes:#1fae4b;--no:#f0352b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{position:fixed;inset:0;overflow:hidden;font-family:"InterD",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  padding:max(22px,env(safe-area-inset-top)) clamp(18px,4vw,56px) max(16px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 80% at 50% 0%,#fff 0%,#f5f5f7 55%,#ececf1 100%)}
+.screen.on{display:flex}
+
+/* Abstimmen */
+#vote{justify-content:center;gap:clamp(14px,3.2vh,34px)}
+.head{text-align:center}
+.eyebrow{font-size:clamp(12px,1.7vmin,15px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a1)}
+.head img{display:block;margin:clamp(8px,1.8vh,18px) auto clamp(6px,1.4vh,14px);height:clamp(54px,13vh,128px);width:auto;max-width:70vw}
+h1{margin:0;font-size:clamp(30px,6.4vmin,64px);line-height:1.06;font-weight:700;letter-spacing:-.022em}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:clamp(6px,1.2vh,12px) 0 0;font-size:clamp(15px,2.3vmin,21px);color:var(--mut)}
+.choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(10px,2vw,24px);width:min(100%,1120px)}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,16px);min-height:clamp(150px,34vh,330px);
+  padding:clamp(14px,2.4vmin,28px);border-radius:clamp(20px,3vmin,32px);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.08);
+  transition:transform .12s ease,box-shadow .12s ease}
+.choice:active{transform:scale(.965);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px rgba(0,0,0,.08)}
+.ic{width:clamp(58px,11vmin,108px);height:clamp(58px,11vmin,108px);border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.ic svg{width:52%;height:52%}
+.yes .ic{background:linear-gradient(145deg,#3ddc6b,#1fae4b)}
+.no .ic{background:linear-gradient(145deg,#ff6a5f,#f0352b)}
+.idea .ic{background:linear-gradient(145deg,#2f7bff,#22b8f0)}
+.choice b{display:block;font-size:clamp(22px,4.3vmin,42px);font-weight:700;letter-spacing:-.01em;line-height:1.1;text-align:center}
+.idea b{font-size:clamp(18px,3vmin,29px)}
+.choice small{display:block;font-size:clamp(13px,1.95vmin,18px);color:var(--mut);text-align:center;line-height:1.25}
+.idea.done{outline:3px solid rgba(47,123,255,.55);outline-offset:-3px}
+.pending{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;font-size:clamp(15px,2.2vmin,19px);font-weight:600;text-align:center}
+.link{padding:10px 16px;border-radius:999px;background:#e8e8ed;font-size:clamp(14px,2vmin,17px);font-weight:600}
+.link:active{background:#dcdce2}
+#admin{position:absolute;z-index:4;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));padding:12px 14px;font-size:13px;color:var(--soft);border-radius:12px;overflow:hidden}
+#admin i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--a1)}
+#admin.hold i{width:100%;transition:width .8s linear}
+#warn{position:absolute;z-index:4;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);max-width:92vw;padding:8px 14px;border-radius:12px;background:#fff4b8;font-size:14px;font-weight:600;text-align:center}
+
+/* Klasse waehlen */
+#grade{justify-content:center;gap:clamp(16px,3.6vh,38px)}
+.grades{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.8vw,20px);width:min(100%,980px)}
+.g{min-height:clamp(78px,15vh,140px);border-radius:clamp(18px,2.6vmin,28px);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(0,0,0,.07);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s ease}
+.g:active{transform:scale(.95)}
+.g b{font-size:clamp(30px,6vmin,58px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.g small{font-size:clamp(12px,1.8vmin,16px);color:var(--mut);font-weight:600}
+.g.other b{font-size:clamp(20px,3.4vmin,32px)}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(8px,1.4vh,14px);padding:8px 8px 8px 16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:clamp(15px,2.1vmin,18px);font-weight:600}
+.chip button{padding:6px 12px;border-radius:999px;background:#e8e8ed;font-size:.9em}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:17px}
+.tbl th,.tbl td{padding:11px 14px;text-align:right;border-bottom:1px solid #efeff3}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .y{color:var(--yes);font-weight:600}.tbl .n{color:var(--no);font-weight:600}
+.mini{display:inline-block;width:80px;height:8px;margin-left:10px;border-radius:4px;background:#f0d3d1;vertical-align:middle;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--yes)}
+
+/* Idee schreiben */
+.sheet{position:absolute;inset:0;z-index:5;display:none;justify-content:center;align-items:flex-start;padding:clamp(14px,5vh,56px) 16px 16px;background:rgba(0,0,0,.36)}
+.sheet.on{display:flex}
+.card{width:min(100%,660px);padding:clamp(18px,3vmin,28px);border-radius:26px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.card h2{margin:0 0 4px;font-size:clamp(22px,3.6vmin,30px);font-weight:700;letter-spacing:-.01em}
+.card p{margin:0 0 14px;font-size:16px;color:var(--mut)}
+textarea{display:block;width:100%;height:clamp(110px,22vh,190px);padding:14px;border:1.5px solid var(--line);border-radius:16px;font:inherit;font-size:20px;line-height:1.35;color:var(--ink);
+  resize:none;outline:none;-webkit-user-select:text;user-select:text;background:#fbfbfd}
+textarea:focus{border-color:var(--a1)}
+.row{display:flex;gap:12px;margin-top:14px}
+.btn{flex:1;min-height:54px;padding:12px 18px;border-radius:16px;background:#e8e8ed;font-size:18px;font-weight:600}
+.btn:active{filter:brightness(.94)}
+.btn.pri{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff}
+.btn.danger{color:var(--no)}
+.cnt{margin-top:6px;font-size:13px;color:var(--soft);text-align:right}
+
+/* Danke */
+.thanks{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(245,245,247,.97);text-align:center;padding:24px}
+.thanks.on{display:flex}
+.thanks .ic{width:clamp(90px,17vmin,150px);height:clamp(90px,17vmin,150px);background:linear-gradient(145deg,#2f7bff,#22b8f0);animation:pop .45s cubic-bezier(.3,1.45,.45,1)}
+.thanks h2{margin:6px 0 0;font-size:clamp(40px,8vmin,76px);font-weight:700;letter-spacing:-.02em}
+.thanks p{margin:0;font-size:clamp(17px,2.6vmin,24px);color:var(--mut)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Auswertung */
+#result{display:none;align-items:stretch;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#result.on{display:block}
+.wrap{width:min(100%,900px);margin:0 auto;padding-bottom:30px}
+.wrap h1{font-size:clamp(30px,5vmin,46px)}
+.meta{margin:6px 0 18px;font-size:16px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{padding:20px 22px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(0,0,0,.06)}
+.stat .lab{font-size:18px;font-weight:600}
+.stat .pct{font-size:clamp(54px,11vmin,96px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat .num{margin-top:4px;font-size:17px;color:var(--mut)}
+.stat.y .pct{color:var(--yes)} .stat.n .pct{color:var(--no)}
+.bar{display:flex;height:20px;margin:16px 0 8px;border-radius:10px;overflow:hidden;background:#e1e1e6}
+.bar .by{background:linear-gradient(90deg,#3ddc6b,#1fae4b)} .bar .bn{background:linear-gradient(90deg,#ff6a5f,#f0352b)}
+.note{font-size:15px;color:var(--mut)}
+.wrap h3{margin:26px 0 10px;font-size:22px;font-weight:700}
+.ideas{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ideas li{padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:18px;line-height:1.35;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
+.ideas li span{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.ideas .tag-ja{color:var(--yes)} .ideas .tag-nein{color:var(--no)}
+.empty{padding:14px 16px;border-radius:18px;background:#ececf1;font-size:16px;color:var(--mut)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.acts .btn{flex:none}
+.acts .wide{grid-column:1/-1}
+.toast{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:9;transform:translateX(-50%);padding:12px 18px;border-radius:999px;background:rgba(29,29,31,.92);color:#fff;font-size:16px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media (max-width:620px) and (max-height:700px){
+  #vote .head img{display:none}
+}
+@media (max-width:620px){
+  .grades{grid-template-columns:repeat(3,1fr)}
+  .g{min-height:clamp(64px,11vh,96px)}
+  .mini{display:none}
+  .choices{grid-template-columns:1fr}
+  .choice{flex-direction:row;justify-content:flex-start;min-height:clamp(84px,15vh,120px);gap:16px;text-align:left}
+  .choice b,.choice small{text-align:left}
+  .head img{height:clamp(44px,9vh,80px)}
+  .stats,.acts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<main id="grade" class="screen on">
+  <div class="head">
+    <div class="eyebrow">Umfrage</div>
+    <img src="img/glass.webp" alt="iSign Glass" width="980" height="330">
+    <h1>In welcher <span class="grad">Klasse</span> bist du?</h1>
+    <p class="sub">Tippe auf deine Klassenstufe.</p>
+  </div>
+  <div class="grades">
+    <button class="g" data-g="5" type="button"><b>5</b><small>Klasse</small></button>
+    <button class="g" data-g="6" type="button"><b>6</b><small>Klasse</small></button>
+    <button class="g" data-g="7" type="button"><b>7</b><small>Klasse</small></button>
+    <button class="g" data-g="8" type="button"><b>8</b><small>Klasse</small></button>
+    <button class="g" data-g="9" type="button"><b>9</b><small>Klasse</small></button>
+    <button class="g" data-g="10" type="button"><b>10</b><small>Klasse</small></button>
+    <button class="g" data-g="11" type="button"><b>11</b><small>Klasse</small></button>
+    <button class="g" data-g="12" type="button"><b>12</b><small>Klasse</small></button>
+    <button class="g" data-g="13" type="button"><b>13</b><small>Abi-Jahrgang</small></button>
+    <button class="g other" data-g="Andere" type="button"><b>Andere</b><small>Lehrkraft, Eltern …</small></button>
+  </div>
+</main>
+
+<main id="vote" class="screen">
+  <div class="head">
+    <div class="eyebrow">Umfrage</div>
+    <img src="img/glass.webp" alt="iSign Glass" width="980" height="330">
+    <h1>Würdest du <span class="grad">iSign</span> kaufen?</h1>
+    <p class="sub" id="sub">Tippe auf deine Antwort.</p>
+    <div class="chip"><span id="gradeLab"></span><button id="gradeChange" type="button">ändern</button></div>
+  </div>
+  <div class="choices">
+    <button class="choice yes" data-v="ja" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span><b>Ja</b><small>Würde ich kaufen</small></span>
+    </button>
+    <button class="choice idea" id="ideaBtn" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.2L16.4 4.4a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19 4 20z"/><path d="M14.5 6.5l3 3"/></svg></span>
+      <span><b id="ideaLab">Ich habe eine Idee</b><small id="ideaSub">Schreib sie uns auf</small></span>
+    </button>
+    <button class="choice no" data-v="nein" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
+      <span><b>Nein</b><small>Würde ich nicht kaufen</small></span>
+    </button>
+  </div>
+  <div class="pending" id="pending" hidden>
+    <span>Idee notiert. Tippe jetzt noch auf Ja oder Nein.</span>
+    <button class="link" id="ideaOnly" type="button">Ohne Ja oder Nein abschicken</button>
+  </div>
+</main>
+
+<div id="warn" hidden>Achtung: Dieser Browser speichert gerade nichts. Bitte Safari ohne „Privat“ benutzen.</div>
+<button id="admin" type="button" aria-label="Auswertung, eine Sekunde gedrückt halten">Auswertung<i></i></button>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <div class="card" role="dialog" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">Deine Idee</h2>
+    <p>Was würdest du an iSign ändern oder ergänzen?</p>
+    <textarea id="ideaText" maxlength="400" placeholder="Hier schreiben …" autocomplete="off" autocapitalize="sentences"></textarea>
+    <div class="cnt"><span id="cnt">0</span> / 400</div>
+    <div class="row">
+      <button class="btn" id="ideaCancel" type="button">Abbrechen</button>
+      <button class="btn pri" id="ideaDone" type="button">Fertig</button>
+    </div>
+  </div>
+</section>
+
+<section class="thanks" id="thanks" aria-live="polite">
+  <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <h2>Danke!</h2>
+  <p>Deine Antwort ist gespeichert.</p>
+</section>
+
+<section class="screen" id="result">
+  <div class="wrap">
+    <div class="eyebrow">iSign · Umfrage</div>
+    <h1>Auswertung</h1>
+    <p class="meta" id="meta"></p>
+    <div class="stats">
+      <div class="stat y"><div class="lab">Ja</div><div class="pct" id="pctY">0 %</div><div class="num" id="numY"></div></div>
+      <div class="stat n"><div class="lab">Nein</div><div class="pct" id="pctN">0 %</div><div class="num" id="numN"></div></div>
+    </div>
+    <div class="bar"><div class="by" id="barY"></div><div class="bn" id="barN"></div></div>
+    <p class="note" id="note"></p>
+    <h3>Nach Klasse</h3>
+    <table class="tbl"><thead><tr><th>Klasse</th><th>Ja</th><th>Nein</th><th>Ja in %</th></tr></thead><tbody id="byGrade"></tbody></table>
+    <h3 id="ideasHead">Ideen</h3>
+    <ul class="ideas" id="ideas"></ul>
+    <div class="acts">
+      <button class="btn pri wide" id="back" type="button">Weiter abstimmen</button>
+      <button class="btn" id="share" type="button">Ergebnis teilen</button>
+      <button class="btn" id="csv" type="button">Tabelle sichern</button>
+      <button class="btn danger" id="undo" type="button">Letzte Antwort löschen</button>
+      <button class="btn danger" id="clear" type="button">Alles löschen</button>
+      <button class="btn wide" id="restore" type="button" hidden>Gelöschte Umfrage zurückholen</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'isign-umfrage-1', TRASH = KEY + '-papierkorb';
+  var THANKS_MS = 2300, HOLD_MS = 800, IDLE_MS = 45000, MAXLEN = 400;
+  var data = [], storeOk = true, pending = '', grade = '', locked = false, idleT = null, holdT = null, toastT = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Speicher: alles liegt nur in diesem Browser auf diesem Gerät */
+  function read(key) {
+    try { var r = localStorage.getItem(key); if (!r) return []; var a = JSON.parse(r); return Array.isArray(a) ? a : []; }
+    catch (e) { return null; }
+  }
+  function load() { var a = read(KEY); if (a) data = a; else storeOk = false; }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); storeOk = true; } catch (e) { storeOk = false; }
+    $('warn').hidden = storeOk;
+  }
+  function probe() {
+    try { localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-test'); storeOk = true; } catch (e) { storeOk = false; }
+    $('warn').hidden = storeOk;
+  }
+  function add(v, idea) {
+    var fresh = read(KEY); if (fresh) data = fresh;            /* falls die Seite zweimal offen ist */
+    data.push({ t: new Date().toISOString(), g: grade, v: v, i: idea || '' });
+    save();
+  }
+
+  /* Abstimmen */
+  function setPending(text) {
+    pending = text;
+    $('pending').hidden = !text;
+    $('ideaBtn').classList.toggle('done', !!text);
+    $('ideaLab').textContent = text ? 'Idee notiert' : 'Ich habe eine Idee';
+    $('ideaSub').textContent = text ? 'Tippen zum Ändern' : 'Schreib sie uns auf';
+    $('sub').textContent = text ? 'Fast fertig.' : 'Tippe auf deine Antwort.';
+    idle();
+  }
+  /* Wer weggeht, ohne abzustimmen: zurück zur Klassenwahl. Eine notierte Idee wird dabei gespeichert. */
+  function idle() {
+    clearTimeout(idleT);
+    if (!$('vote').classList.contains('on')) return;
+    idleT = setTimeout(function () {
+      if ($('sheet').classList.contains('on') || locked) return;
+      if (pending) finish(''); else toGrade();
+    }, IDLE_MS);
+  }
+  function gname(g) { return g === 'Andere' ? 'Andere' : g === '13' ? 'Jahrgang 13' : g ? 'Klasse ' + g : 'ohne Klasse'; }
+  function screen(id) { ['grade', 'vote', 'result'].forEach(function (k) { $(k).classList.toggle('on', k === id); }); }
+  function toGrade() { clearTimeout(idleT); setPending(''); grade = ''; screen('grade'); }
+  function pickGrade(g) { grade = g; $('gradeLab').textContent = gname(g); screen('vote'); idle(); }
+  Array.prototype.forEach.call(document.querySelectorAll('.g[data-g]'), function (b) {
+    b.addEventListener('click', function () { if (!locked) pickGrade(b.getAttribute('data-g')); });
+  });
+  $('gradeChange').addEventListener('click', function () { if (!locked) { clearTimeout(idleT); screen('grade'); } });
+  function finish(v) {
+    if (locked) return;
+    locked = true;
+    add(v, pending);
+    setPending('');
+    $('thanks').classList.add('on');
+    setTimeout(function () { toGrade(); $('thanks').classList.remove('on'); locked = false; }, THANKS_MS);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.choice[data-v]'), function (b) {
+    b.addEventListener('click', function () { finish(b.getAttribute('data-v')); });
+  });
+  $('ideaOnly').addEventListener('click', function () { if (pending) finish(''); });
+
+  /* Idee schreiben */
+  function openSheet() {
+    if (locked) return;
+    clearTimeout(idleT);
+    $('ideaText').value = pending; $('cnt').textContent = pending.length;
+    $('sheet').classList.add('on'); $('sheet').setAttribute('aria-hidden', 'false');
+    setTimeout(function () { try { $('ideaText').focus(); } catch (e) {} }, 60);
+  }
+  function closeSheet(keep) {
+    var text = keep ? $('ideaText').value.replace(/\s+/g, ' ').trim().slice(0, MAXLEN) : pending;
+    $('ideaText').blur();
+    $('sheet').classList.remove('on'); $('sheet').setAttribute('aria-hidden', 'true');
+    setPending(text); idle();
+  }
+  $('ideaBtn').addEventListener('click', openSheet);
+  $('ideaDone').addEventListener('click', function () { closeSheet(true); });
+  $('ideaCancel').addEventListener('click', function () { closeSheet(false); });
+  $('ideaText').addEventListener('input', function () { $('cnt').textContent = this.value.length; });
+
+  /* Auswertung */
+  function counts() {
+    var y = 0, n = 0, ideas = 0, only = 0;
+    data.forEach(function (e) { if (e.v === 'ja') y++; else if (e.v === 'nein') n++; else only++; if (e.i) ideas++; });
+    var tot = y + n, py = tot ? Math.round(y * 100 / tot) : 0;
+    return { y: y, n: n, tot: tot, py: py, pn: tot ? 100 - py : 0, ideas: ideas, only: only, all: data.length };
+  }
+  function two(x) { return (x < 10 ? '0' : '') + x; }
+  function day(d) { return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function clock(d) { return two(d.getHours()) + ':' + two(d.getMinutes()); }
+  function stimmen(k) { return k === 1 ? '1 Stimme' : k + ' Stimmen'; }
+  function render() {
+    var fresh = read(KEY); if (fresh) data = fresh;
+    var c = counts();
+    $('pctY').textContent = c.py + ' %'; $('pctN').textContent = c.pn + ' %';
+    $('numY').textContent = stimmen(c.y); $('numN').textContent = stimmen(c.n);
+    $('barY').style.width = (c.tot ? c.py : 0) + '%'; $('barN').style.width = (c.tot ? c.pn : 0) + '%';
+    var meta = c.tot === 0 ? 'Noch keine Stimmen.' : stimmen(c.tot) + ' insgesamt';
+    if (data.length) {
+      var a = new Date(data[0].t), b = new Date(data[data.length - 1].t);
+      meta += ' · ' + day(a) + (day(a) === day(b) ? '' : ' bis ' + day(b)) + ' · erste Antwort ' + clock(a) + ', letzte ' + clock(b);
+    }
+    $('meta').textContent = meta;
+    $('note').textContent = 'Die Prozente zählen nur Ja und Nein.' + (c.only ? ' Dazu ' + (c.only === 1 ? 'kommt 1 Idee' : 'kommen ' + c.only + ' Ideen') + ' ohne Ja oder Nein.' : '');
+    var order = ['5', '6', '7', '8', '9', '10', '11', '12', '13', 'Andere', ''], by = {};
+    data.forEach(function (e) { var k = e.g || ''; by[k] = by[k] || { y: 0, n: 0 }; if (e.v === 'ja') by[k].y++; else if (e.v === 'nein') by[k].n++; });
+    var tb = $('byGrade'); tb.textContent = '';
+    order.forEach(function (k) {
+      var r = by[k]; if (!r || !(r.y + r.n)) return;
+      var p = Math.round(r.y * 100 / (r.y + r.n)), tr = document.createElement('tr');
+      [gname(k), r.y, r.n].forEach(function (v, i) { var td = document.createElement('td'); td.textContent = v; if (i === 1) td.className = 'y'; if (i === 2) td.className = 'n'; tr.appendChild(td); });
+      var td = document.createElement('td'), m = document.createElement('span'), f = document.createElement('i');
+      td.textContent = p + ' %'; m.className = 'mini'; f.style.width = p + '%'; m.appendChild(f); td.appendChild(m); tr.appendChild(td); tb.appendChild(tr);
+    });
+    if (!tb.children.length) { var tr0 = document.createElement('tr'), td0 = document.createElement('td'); td0.colSpan = 4; td0.textContent = 'Noch keine Stimmen.'; td0.style.color = 'var(--mut)'; tr0.appendChild(td0); tb.appendChild(tr0); }
+    $('ideasHead').textContent = 'Ideen (' + c.ideas + ')';
+    var ul = $('ideas'); ul.textContent = '';
+    data.forEach(function (e) {
+      if (!e.i) return;
+      var li = document.createElement('li'), s = document.createElement('span');
+      s.textContent = clock(new Date(e.t)) + ' · ' + gname(e.g || '') + ' · ' + (e.v === 'ja' ? 'Ja' : e.v === 'nein' ? 'Nein' : 'ohne Ja oder Nein');
+      if (e.v) s.className = 'tag-' + e.v;
+      li.appendChild(s); li.appendChild(document.createTextNode(e.i)); ul.appendChild(li);
+    });
+    if (!c.ideas) { var d = document.createElement('li'); d.className = 'empty'; d.textContent = 'Noch keine Ideen.'; ul.appendChild(d); }
+    $('undo').disabled = !data.length; $('clear').disabled = !data.length;
+    var trash = read(TRASH); $('restore').hidden = !(trash && trash.length && !data.length);
+    disarm();
+  }
+  function show(result) {
+    clearTimeout(idleT);
+    if (result) { screen('result'); $('admin').hidden = true; render(); $('result').scrollTop = 0; }
+    else { $('admin').hidden = false; toGrade(); }
+  }
+  /* Auswertung nur nach einer Sekunde Halten, damit Befragte sie nicht aus Versehen öffnen */
+  var adm = $('admin');
+  function holdEnd() { clearTimeout(holdT); adm.classList.remove('hold'); }
+  adm.addEventListener('pointerdown', function () {
+    if (locked) return;
+    adm.classList.add('hold');
+    holdT = setTimeout(function () { holdEnd(); setPending(''); grade = ''; show(true); }, HOLD_MS);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { adm.addEventListener(ev, holdEnd); });
+  adm.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  $('back').addEventListener('click', function () { show(false); });
+
+  /* Löschen braucht zwei Tipper */
+  var armed = null, armT = null;
+  function disarm() { if (armed) { armed.textContent = armed.getAttribute('data-label'); armed = null; } clearTimeout(armT); }
+  function twice(btn, ask, run) {
+    btn.setAttribute('data-label', btn.textContent);
+    btn.addEventListener('click', function () {
+      if (armed === btn) { disarm(); run(); return; }
+      disarm(); armed = btn; btn.textContent = ask; armT = setTimeout(disarm, 4000);
+    });
+  }
+  twice($('undo'), 'Nochmal tippen: letzte löschen', function () {
+    var fresh = read(KEY); if (fresh) data = fresh;
+    data.pop(); save(); render(); toast('Letzte Antwort gelöscht');
+  });
+  twice($('clear'), 'Nochmal tippen: alles löschen', function () {
+    try { localStorage.setItem(TRASH, JSON.stringify(data)); } catch (e) {}
+    data = []; save(); render(); toast('Alles gelöscht');
+  });
+  $('restore').addEventListener('click', function () {
+    var t = read(TRASH); if (!t || !t.length) return;
+    data = t; save(); try { localStorage.removeItem(TRASH); } catch (e) {}
+    render(); toast('Umfrage ist wieder da');
+  });
+
+  /* Teilen und sichern */
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function summary() {
+    var c = counts(), out = 'iSign Umfrage vom ' + day(new Date()) + '\n';
+    out += 'Würdest du iSign kaufen?\n';
+    out += 'Ja: ' + c.y + ' (' + c.py + ' %)\nNein: ' + c.n + ' (' + c.pn + ' %)\nStimmen insgesamt: ' + c.tot + '\n';
+    var by = {}; data.forEach(function (e) { var k = e.g || ''; by[k] = by[k] || { y: 0, n: 0 }; if (e.v === 'ja') by[k].y++; else if (e.v === 'nein') by[k].n++; });
+    var lines = ['5', '6', '7', '8', '9', '10', '11', '12', '13', 'Andere', ''].filter(function (k) { return by[k] && by[k].y + by[k].n; })
+      .map(function (k) { var r = by[k]; return gname(k) + ': ' + r.y + ' Ja, ' + r.n + ' Nein (' + Math.round(r.y * 100 / (r.y + r.n)) + ' % Ja)'; });
+    if (lines.length) out += '\nNach Klasse:\n' + lines.join('\n') + '\n';
+    if (c.ideas) { out += '\nIdeen (' + c.ideas + '):\n'; data.forEach(function (e) { if (e.i) out += '- ' + e.i + ' (' + gname(e.g || '') + (e.v ? ', ' + (e.v === 'ja' ? 'Ja' : 'Nein') : '') + ')\n'; }); }
+    return out;
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(); } document.body.removeChild(ta);
+    });
+  }
+  $('share').addEventListener('click', function () {
+    var text = summary();
+    if (navigator.share) { navigator.share({ title: 'iSign Umfrage', text: text }).catch(function () {}); return; }
+    copy(text).then(function () { toast('Ergebnis kopiert'); }, function () { toast('Kopieren ging nicht'); });
+  });
+  $('csv').addEventListener('click', function () {
+    var q = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
+    var rows = ['Datum;Uhrzeit;Klasse;Antwort;Idee'];
+    data.forEach(function (e) { var d = new Date(e.t); rows.push([day(d), clock(d), e.g || '', e.v === 'ja' ? 'Ja' : e.v === 'nein' ? 'Nein' : '', q(e.i)].join(';')); });
+    var blob = new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'), d = new Date();
+    a.href = URL.createObjectURL(blob); a.download = 'isign-umfrage-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+
+  window.addEventListener('storage', function (e) { if (e.key === KEY && $('result').classList.contains('on')) render(); });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  probe(); load();
+  window.isignUmfrage = { counts: function () { var f = read(KEY); if (f) data = f; return counts(); }, data: function () { return data.slice(); } };
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
