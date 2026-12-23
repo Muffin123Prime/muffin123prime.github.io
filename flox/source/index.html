@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Flox – Watchlist für Filme, Serien und Animes">
+  <meta name="theme-color" content="#1c1c1c">
+  <title>Flox</title>
+  <link href="./assets/favicon.ico" rel="icon" type="image/x-icon">
+</head>
+<body class="logged dark">
+  <noscript>Flox braucht JavaScript.</noscript>
+  <div id="app">
+    <notice></notice>
+    <modal></modal>
+    <site-header v-if="$route.name !== 'setup'"></site-header>
+    <router-view></router-view>
+    <site-footer v-if="$route.name !== 'setup'"></site-footer>
+  </div>
+  <script type="module" src="/app/app.js"></script>
+</body>
+</html>
