@@ -56,6 +56,9 @@
   .b-ignoriert { color: var(--muted); background: rgba(236,231,223,.06); }
   .b-fehler { color: var(--bad); background: rgba(241,154,154,.12); }
   .b-eingerichtet { color: var(--pink); background: rgba(221,184,194,.12); }
+  .b-erledigt { color: var(--ok); background: rgba(159,211,180,.06); }
+  .b-spam { color: var(--pink); background: rgba(221,184,194,.12); }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
   details { margin-top: 6px; }
   summary { cursor: pointer; color: var(--pink); font-size: 14px; }
   pre { white-space: pre-wrap; font: inherit; font-size: 14px; background: #0f0e12; border-radius: 10px; padding: 12px; margin: 8px 0 0; color: var(--fg); }
@@ -126,7 +129,7 @@
       <div class="stats">
         <div class="stat"><b id="sAns">0</b><span>beantwortet</span></div>
         <div class="stat"><b id="sMark">0</b><span>für Piotr markiert</span></div>
-        <div class="stat"><b id="sIgn">0</b><span>ignoriert</span></div>
+        <div class="stat"><b id="sIgn">0</b><span>in Ruhe gelassen</span></div>
       </div>
       <div class="row">
         <button class="ghost" id="runBtn">Jetzt nach Mails schauen</button>
@@ -155,8 +158,13 @@
       <h2>Wie der Assistent arbeitet</h2>
       <ul style="margin:0;padding-left:20px;color:var(--muted);font-size:15px">
         <li>Alle 5 Minuten schaut er nach neuen, ungelesenen Mails im Posteingang.</li>
-        <li>Kundenanfragen zu Bildern, Preisen, Versand oder über das Kontaktformular beantwortet er sofort, im Namen des Ateliers.</li>
-        <li>Er nennt nur Preise und Fakten, die auf der Website stehen. Kauf, Reservierung oder Rabatt sagt er nie zu.</li>
+        <li>Zuerst sortiert die eigene <b>Mail-KI</b> jede Mail: Kunde, Presse, privat, Massenmail oder heikel. Danach liest die große KI die Mail und schreibt die Antwort. Sind sich beide nicht einig, wird nichts gesendet.</li>
+        <li>Kundenanfragen zu Bildern, Preisen, Versand oder über das Kontaktformular beantwortet er sofort, im Namen des Ateliers, auf Deutsch oder Englisch.</li>
+        <li>Jede Antwort wird vor dem Senden zweimal geprüft: von festen Regeln und von einer zweiten KI als Qualitätskontrolle. Findet sie einen Fehler, wird die Antwort neu geschrieben und noch einmal geprüft.</li>
+        <li>Er nennt nur Preise und Fakten, die auf der Website stehen. Kauf, Reservierung, Termin oder Rabatt sagt er nie zu.</li>
+        <li>Er merkt sich den Gesprächsverlauf. Schreibt ein Kunde zurück, antwortet er passend dazu. Ein reines „Danke“ beantwortet er nicht.</li>
+        <li>Landet eine Kundenanfrage im Spam-Ordner, holt er sie in den Posteingang zurück und beantwortet sie.</li>
+        <li>Beschwerden, Schäden oder Rechtliches beantwortet er nie selbst, sondern markiert sie für Piotr.</li>
         <li>Wenn Piotr selbst etwas tun muss, bekommt die Mail in Gmail das Label <b>KI-bitte-ansehen</b> und bleibt ungelesen.</li>
         <li>Beantwortete Mails bekommen das Label <b>KI-beantwortet</b>. Die Antworten stehen in Gmail unter „Gesendet“.</li>
         <li>Private Mails, Banken, Newsletter und Werbung lässt er komplett in Ruhe.</li>
@@ -233,13 +241,14 @@
       $("dashInfo").textContent = "Postfach: " + d.email + " · beantwortet Mails ab " + new Date(d.since).toLocaleDateString("de-DE") + " · zuletzt geprüft: " + when(d.lastRun) +
         (d.lastResult && d.lastResult.ok === false ? " · Problem: " + d.lastResult.msg : "");
       var c = { beantwortet: 0, markiert: 0, ignoriert: 0 };
-      (d.log || []).forEach(function (l) { if (/^beantwortet/.test(l.action)) c.beantwortet++; if (/markiert/.test(l.action)) c.markiert++; if (l.action === "ignoriert") c.ignoriert++; });
+      (d.log || []).forEach(function (l) { if (/^beantwortet/.test(l.action)) c.beantwortet++; if (/markiert/.test(l.action)) c.markiert++; if (l.action === "ignoriert" || l.action === "erledigt") c.ignoriert++; });
       $("sAns").textContent = c.beantwortet; $("sMark").textContent = c.markiert; $("sIgn").textContent = c.ignoriert;
       var items = (d.log || []).map(function (l) {
-        var cls = /^beantwortet/.test(l.action) ? "beantwortet" : /markiert/.test(l.action) ? "markiert" : l.action;
+        var cls = /^beantwortet/.test(l.action) ? "beantwortet" : /markiert/.test(l.action) ? "markiert" : /Spam/.test(l.action) ? "spam" : l.action;
         var isReply = /^beantwortet/.test(l.action);
         return '<li><div class="top"><span>' + esc(when(l.t)) + (l.from ? " · " + esc(l.from) : "") + '</span><span class="badge b-' + esc(cls) + '">' + esc(l.action) + "</span></div>" +
           (l.subject ? '<div class="subj">' + esc(l.subject) + "</div>" : "") +
+          (l.ki || l.check ? '<div class="meta">' + (l.ki ? "Mail-KI: " + esc(l.ki) : "") + (l.ki && l.check ? " · " : "") + (l.check ? esc(l.check) : "") + "</div>" : "") +
           (l.detail ? (isReply ? "<details><summary>Antwort ansehen</summary><pre>" + esc(l.detail) + "</pre></details>" : '<div class="hint" style="margin-top:4px">' + esc(l.detail) + "</div>") : "") + "</li>";
       });
       $("log").innerHTML = items.length ? items.join("") : '<li class="empty">Noch keine Mails bearbeitet.</li>';
@@ -256,7 +265,7 @@
     api("/api/run", { pin: pin }).then(function (r) {
       busy($("runBtn"), false);
       if (r.error || r.ok === false) msg("dashMsg", r.error || r.msg || "Fehler");
-      else msg("dashMsg", r.checked ? (r.checked + " neue Mail(s): " + r.answered + " beantwortet, " + r.marked + " markiert, " + r.ignored + " ignoriert.") : "Keine neuen Mails.", true);
+      else msg("dashMsg", r.checked ? (r.checked + " neue Mail(s): " + r.answered + " beantwortet, " + r.marked + " markiert, " + r.ignored + " ignoriert" + (r.rescued ? ", " + r.rescued + " aus dem Spam geholt" : "") + ".") : (r.rescued ? r.rescued + " Kundenanfrage(n) aus dem Spam geholt." : "Keine neuen Mails."), true);
       loadDash();
     });
   });
@@ -267,8 +276,8 @@
       busy($("testBtn"), false);
       if (r.error) { $("testOut").innerHTML = '<div class="msg show err">' + esc(r.error) + "</div>"; return; }
       var head = r.aktion === "antworten" ? (r.problems && r.problems.length ? "Würde NICHT gesendet (Prüfer: " + r.problems.join(", ") + "), sondern für Piotr markiert:" : "Würde so antworten" + (r.peter_noetig ? " und die Mail für Piotr markieren:" : ":"))
-        : r.aktion === "ignorieren" ? "Würde diese Mail in Ruhe lassen (" + (r.grund || "") + ")." : "Würde nicht antworten, sondern für Piotr markieren (" + (r.grund || "") + ").";
-      $("testOut").innerHTML = '<p class="hint" style="margin-top:16px">' + esc(head) + "</p>" + (r.antwort ? "<pre>" + esc(r.antwort + "\n\n" + (r.signature || "")) + "</pre>" : "");
+        : r.aktion === "ignorieren" ? "Würde diese Mail in Ruhe lassen (" + (r.grund || "") + ")." : r.aktion === "erledigt" ? "Braucht keine Antwort (" + (r.grund || "") + ")." : "Würde nicht antworten, sondern für Piotr markieren (" + (r.grund || "") + ").";
+      $("testOut").innerHTML = '<p class="hint" style="margin-top:16px">' + esc(head) + "</p>" + (r.ki || r.check ? '<p class="meta">' + (r.ki ? "Mail-KI: " + esc(r.ki) : "") + (r.ki && r.check ? " · " : "") + esc(r.check || "") + "</p>" : "") + (r.antwort ? "<pre>" + esc(r.antwort + "\n\n" + (r.signature || "")) + "</pre>" : "");
     });
   });
   $("discBtn").addEventListener("click", function () {
