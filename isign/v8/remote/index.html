@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>iSign · Fernbedienung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="iSign Remote">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2337c8f5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"InterD";src:url(../fonts/InterDisplay-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"InterD";src:url(../fonts/InterDisplay-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"InterD";src:url(../fonts/InterDisplay-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+:root{--a:#2f7bff;--a2:#5598fb;--ink:#f5f5f7;--mut:#8e8e93;--ok:#30d158;--bad:#ff6b61;--warn:#ffb340}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--ink);overflow:hidden;overscroll-behavior:none;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+  font-family:"InterD",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{position:fixed;inset:0}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 20px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.brand b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.brand span{font-size:15px;color:var(--mut);margin-left:8px}
+.stat{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--warn);background:#161618;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.stat i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.stat[data-k=ok]{color:var(--ok)}
+.stat[data-k=bad]{color:var(--bad)}
+
+/* Koppeln */
+#pair,#live{display:none;flex:1;min-height:0;flex-direction:column}
+#app[data-view=pair] #pair,#app[data-view=live] #live{display:flex}
+#app[data-view=pair] .stat{visibility:hidden}
+#pair{justify-content:center;gap:16px;padding-bottom:8vh}
+#pair h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;font-weight:600}
+#pair p{font-size:17px;line-height:1.45;color:#a1a1a6}
+kbd{font:inherit;font-weight:600;color:var(--ink);background:#2a2a2d;border-radius:6px;padding:1px 8px}
+#form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+#code{font:inherit;font-size:30px;font-weight:600;letter-spacing:.14em;text-align:center;text-transform:uppercase;color:#fff;background:#161618;
+  border:2px solid #2a2a2d;border-radius:18px;padding:16px 10px;width:100%;outline:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+#code:focus{border-color:var(--a)}
+#code::placeholder{color:#3a3a3e}
+button{font:inherit;color:#fff;border:0;cursor:pointer;touch-action:manipulation}
+#form button{font-size:19px;font-weight:600;background:var(--a);border-radius:18px;padding:16px}
+.err{color:var(--bad)!important;min-height:1.45em}
+
+/* Steuern. Alle Höhen sind fest, damit der Regler immer an derselben Stelle sitzt. */
+#info{flex:none;height:124px;padding-top:20px;text-align:center;overflow:hidden}
+#pos{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--a2)}
+#title{font-size:28px;line-height:1.14;letter-spacing:-.025em;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stp{font-size:16px;color:var(--mut);margin-top:5px}
+#pad{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:0 -20px;touch-action:none}
+#track{--d:0px;--up:0;--dn:0;position:relative;flex:none;width:116px;height:clamp(236px,46vh,340px);border-radius:58px;background:#131315;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+#track::before,#track::after{content:"";position:absolute;left:0;right:0;height:50%;pointer-events:none}
+#track::before{top:0;background:linear-gradient(180deg,rgba(47,123,255,.95),rgba(47,123,255,0));opacity:calc(var(--up)*.9)}
+#track::after{bottom:0;background:linear-gradient(0deg,rgba(142,142,147,.75),rgba(142,142,147,0));opacity:calc(var(--dn)*.9)}
+.end{position:absolute;left:0;right:0;z-index:1;display:flex;flex-direction:column;align-items:center;font-size:15px;font-weight:600;pointer-events:none}
+.end svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.end.up{top:12px;color:#fff}
+.end.dn{bottom:12px;color:#7c7c82}
+#knob{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;z-index:2;
+  background:linear-gradient(180deg,#fafafa,#d4d4d8);box-shadow:0 8px 22px -6px rgba(0,0,0,.8),inset 0 1px 0 #fff;
+  display:flex;align-items:center;justify-content:center;transform:translateY(var(--d));transition:transform .38s cubic-bezier(.2,.9,.25,1.15),background .15s}
+#knob svg{width:34px;height:34px;fill:none;stroke:#1d1d1f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#knob .ok{display:none}
+#track.grab #knob{transition:background .15s}
+#track.hit #knob{background:linear-gradient(180deg,#6aa5ff,#2f7bff)}
+#track.hit.prev #knob{background:linear-gradient(180deg,#b9b9bf,#8e8e93)}
+#track.hit #knob svg{stroke:#fff}
+#track.hit #knob .ar{display:none}
+#track.hit #knob .ok{display:block}
+#track.void #knob{opacity:.45}
+#app.off #track{opacity:.45}
+#msg{flex:none;height:60px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--mut);padding:0 4px}
+#msg.bad{color:var(--bad)}
+#msg b{color:var(--ink);font-weight:600}
+.foot{flex:none;height:40px;display:flex;justify-content:center;align-items:center;gap:10px}
+.foot button{font-size:15px;font-weight:500;color:#a1a1a6;background:#161618;border-radius:999px;padding:9px 16px}
+#leave.sure{color:#fff;background:#b3261e}
+#again{display:none;color:#fff;background:var(--a)}
+#app.lost #again{display:block}
+#turn{display:none;flex:1;align-items:center;justify-content:center;text-align:center;font-size:20px;color:#a1a1a6;padding:0 30px}
+@media (max-height:640px){#info{height:96px;padding-top:8px}#title{font-size:22px;margin-top:3px}#stp{font-size:14px;margin-top:2px}
+  #knob{width:80px;height:80px;margin:-40px 0 0 -40px}#track{width:102px}#msg{height:44px;font-size:14px;line-height:1.3}}
+@media (max-height:500px){#info{height:58px}#stp{display:none}#msg{height:40px;font-size:13px}}
+/* Quer ist der Regler zu kurz für einen sicheren Schutz: dann bitte hochkant halten */
+@media (orientation:landscape) and (max-height:520px){#app[data-view=live] #live{display:none}#app[data-view=live] #turn{display:flex}}
+</style>
+</head>
+<body>
+<main id="app" data-view="pair">
+  <header>
+    <div class="brand"><b>iSign</b><span>Fernbedienung</span></div>
+    <div id="stat" class="stat"><i></i><span>Verbinde …</span></div>
+  </header>
+
+  <section id="pair">
+    <h1>Mit der Präsentation verbinden</h1>
+    <p>Am Laptop in der Präsentation die Taste <kbd>R</kbd> drücken. Dann den QR-Code mit der Kamera scannen oder hier den Code eintippen.</p>
+    <form id="form">
+      <input id="code" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABCD 2345" aria-label="Code vom Laptop">
+      <button type="submit">Verbinden</button>
+    </form>
+    <p id="perr" class="err"></p>
+  </section>
+
+  <div id="turn">Bitte das Handy hochkant halten.</div>
+
+  <section id="live">
+    <div id="info">
+      <div id="pos">&nbsp;</div>
+      <div id="title">&nbsp;</div>
+      <div id="stp">&nbsp;</div>
+    </div>
+    <div id="pad">
+      <div id="track">
+        <div class="end up"><svg viewBox="0 0 24 24"><path d="M5 14.500l7-7 7 7"/></svg>Weiter</div>
+        <div class="end dn">Zurück<svg viewBox="0 0 24 24"><path d="M5 9.500l7 7 7-7"/></svg></div>
+        <div id="knob">
+          <svg class="ar" viewBox="0 0 24 24"><path d="M7 9.500l5-5 5 5M7 14.500l5 5 5-5"/></svg>
+          <svg class="ok" viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg>
+        </div>
+      </div>
+    </div>
+    <div id="msg"></div>
+    <div class="foot"><button id="again" type="button">Neu verbinden</button><button id="leave" type="button">Trennen</button></div>
+  </section>
+</main>
+
+<script src="../relay.js"></script>
+<script>
+/* iSign · Fernbedienung, Seite des Handys. Neu in Version 6.
+   Der Regler löst erst aus, wenn er bis zum Anschlag geschoben wird: nach oben „weiter“, nach unten „zurück“.
+   Antippen, kurzes Wischen oder zwei Finger gleichzeitig lösen nichts aus. Pro Berührung gibt es höchstens einen Schritt. */
+(() => {
+  'use strict';
+  const L = window.ISIGN_LINK;
+  const $ = (s) => document.querySelector(s);
+  const app = $('#app'), stat = $('#stat'), statT = $('#stat span'), msg = $('#msg');
+  const pad = $('#pad'), track = $('#track'), knob = $('#knob');
+  const KEY = 'isign-fb-remote', MAX_AGE = 12 * 3600 * 1000;
+  const HINT = 'Regler <b>bis zum Anschlag</b> schieben. Antippen macht nichts.';
+
+  let room = '', link = null, got = false, lost = false, used = false, tries = 0, helloT = 0;
+  const pending = new Map();
+
+  /* ---------- Anzeige ---------- */
+  function status() {
+    if (!link) return;
+    const net = link.up.some(Boolean);
+    stat.dataset.k = !net ? 'bad' : got ? 'ok' : lost ? 'bad' : 'wait';
+    // „Reserve“ heißt: Der erste Server hilft gerade nicht, es läuft über den zweiten (der hat eine Tagesgrenze)
+    const spare = link.pref !== 0 || !link.up[0];
+    statT.textContent = !net ? 'Keine Verbindung' : got ? (spare ? 'Verbunden · Reserve' : 'Verbunden') : lost ? 'Keine Antwort' : 'Verbinde …';
+    app.classList.toggle('lost', lost && !got);
+    app.classList.toggle('off', !got || !net);
+  }
+  function say(html, bad) { msg.innerHTML = html ? `<span>${html}</span>` : ''; msg.classList.toggle('bad', !!bad); }
+  function render(s) {
+    $('#pos').textContent = `Folie ${s.i} von ${s.n}`;
+    $('#title').textContent = s.t || '';
+    const end = s.i === s.n && s.k === s.ks - 1;
+    $('#stp').textContent = (s.ks > 1 ? `Schritt ${s.k + 1} von ${s.ks}` : '') + (end ? (s.ks > 1 ? ' · ' : '') + 'Ende' : '');
+  }
+
+  /* ---------- Senden mit Nachhaken ----------
+     Jeder Befehl wartet auf die Antwort der Präsentation. Kommt 1,4 Sekunden lang keine,
+     geht derselbe Befehl noch einmal über den anderen Server. Die Präsentation führt ihn trotzdem nur einmal aus. */
+  function command(a) {
+    if (!link) return;
+    const id = L.newId(), p = { a, k: 0, t: 0 };
+    const up = link.up, base = up[link.pref] ? link.pref : Math.max(0, up.indexOf(true));
+    pending.set(id, p);
+    const attempt = () => {
+      link.send({ id, a }, (base + p.k) % link.count).catch(() => {});
+      p.t = setTimeout(() => {
+        if (!pending.has(id)) return;
+        if (++p.k < (a === 'hello' ? 2 : 3)) { attempt(); return; }
+        pending.delete(id);
+        got = false; lost = true;
+        if (a === 'hello') say('Die Präsentation antwortet nicht. Am Laptop <b>R</b> drücken und den Code prüfen.', true);
+        else say('Nicht angekommen. Bitte noch einmal schieben.', true);
+        if (navigator.vibrate) navigator.vibrate([60, 60, 60]);
+        status(); retry();
+      }, 1400);
+    };
+    attempt();
+    status();
+  }
+  const hello = () => { if (link && ![...pending.values()].some((p) => p.a === 'hello')) command('hello'); };
+  // Ohne Antwort noch dreimal von selbst versuchen (nach 5, 10 und 20 Sekunden), danach nur noch auf Knopfdruck
+  function retry() {
+    clearTimeout(helloT);
+    if (got || tries >= 3) return;
+    helloT = setTimeout(() => { tries++; if (!got && document.visibilityState === 'visible') hello(); }, 5000 * Math.pow(2, tries));
+  }
+
+  // Läuft es über die Reserve, immer wieder beim ersten Server anklopfen. Antwortet die Präsentation darüber, geht es dort weiter.
+  function probe() {
+    if (!link || !got || link.pref === 0 || !link.up[0] || document.visibilityState !== 'visible') return;
+    if ([...pending.values()].some((p) => p.a === 'ping')) return;
+    const id = L.newId();
+    pending.set(id, { a: 'ping', k: 0, t: setTimeout(() => pending.delete(id), 3000) });
+    link.send({ id, a: 'ping' }, 0).catch(() => {});
+  }
+  setInterval(probe, 20000);
+
+  function onMsg(o) {
+    (o.ack || []).forEach((id) => { const p = pending.get(id); if (p) { clearTimeout(p.t); pending.delete(id); } });
+    if (typeof o.via === 'number') link.prefer(o.via);
+    if (!o.s) return;
+    const first = !got;
+    got = true; lost = false; tries = 0; clearTimeout(helloT);
+    render(o.s);
+    if (first || msg.classList.contains('bad')) say(used ? '' : HINT);
+    status();
+  }
+  let hadNet = false, helloWait = 0;
+  function onUp(up) {
+    const net = up.some(Boolean);
+    if (net && (!hadNet || !got)) {                 // Leitung steht (wieder): nach dem Stand fragen
+      clearTimeout(helloWait);
+      if (up[0]) hello(); else helloWait = setTimeout(hello, 1200);   // dem ersten Server kurz Vorsprung lassen
+    }
+    if (up[0]) probe();
+    hadNet = net;
+    status();
+  }
+
+  /* ---------- Koppeln ---------- */
+  function join(r) {
+    if (link) link.close();
+    pending.forEach((p) => clearTimeout(p.t)); pending.clear();
+    clearTimeout(helloWait); clearTimeout(helloT);
+    room = r; got = false; lost = false; tries = 0; hadNet = false;
+    try { localStorage.setItem(KEY, JSON.stringify({ room, t: Date.now() })); } catch (e) { /* egal */ }
+    try { history.replaceState(null, '', '#' + room); } catch (e) { /* egal */ }
+    app.dataset.view = 'live';
+    $('#pos').textContent = 'Code ' + room.slice(0, 4) + ' ' + room.slice(4);
+    $('#title').textContent = 'Suche die Präsentation …';
+    $('#stp').textContent = '';
+    say('');
+    link = L.connect(room, 'r', onMsg, onUp);
+    status(); wake();
+  }
+  function leave() {
+    if (link) link.close();
+    link = null; room = '';
+    pending.forEach((p) => clearTimeout(p.t)); pending.clear();
+    clearTimeout(helloT); clearTimeout(helloWait);
+    try { localStorage.removeItem(KEY); } catch (e) { /* egal */ }
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* egal */ }
+    app.dataset.view = 'pair'; app.classList.remove('lost');
+  }
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = L.cleanRoom($('#code').value);
+    if (!r) { $('#perr').textContent = 'Der Code hat acht Zeichen, zum Beispiel ABCD 2345.'; return; }
+    $('#perr').textContent = ''; $('#code').blur(); $('#code').value = '';
+    join(r);
+  });
+  // Trennen erst beim zweiten Antippen, damit es nicht aus Versehen passiert
+  let sure = 0;
+  $('#leave').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    if (b.classList.contains('sure')) { clearTimeout(sure); b.classList.remove('sure'); b.textContent = 'Trennen'; leave(); return; }
+    b.classList.add('sure'); b.textContent = 'Wirklich trennen?';
+    sure = setTimeout(() => { b.classList.remove('sure'); b.textContent = 'Trennen'; }, 3000);
+  });
+  $('#again').addEventListener('click', () => { tries = 0; lost = false; say(''); link.wake(); hello(); status(); });
+
+  /* ---------- Regler ---------- */
+  const fingers = new Set();
+  let g = null;
+  const travel = () => (track.clientHeight - knob.offsetHeight) / 2;
+  const setKnob = (d, T) => {
+    track.style.setProperty('--d', d + 'px');
+    track.style.setProperty('--up', Math.max(0, -d / T).toFixed(3));
+    track.style.setProperty('--dn', Math.max(0, d / T).toFixed(3));
+  };
+  function fire(a) {
+    g.fired = true;
+    track.classList.add('hit'); track.classList.toggle('prev', a === 'prev');
+    if (navigator.vibrate) navigator.vibrate(30);
+    used = true;
+    if (!msg.classList.contains('bad')) say('');
+    command(a);
+  }
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    fingers.add(e.pointerId);
+    try { pad.setPointerCapture(e.pointerId); } catch (err) { /* egal */ }
+    if (g) {                                         // zweiter Finger oder Handballen: diese Berührung zählt nicht mehr
+      if (!g.fired) { g.dead = true; track.classList.remove('grab'); track.classList.add('void'); setKnob(0, travel()); }
+      return;
+    }
+    g = { id: e.pointerId, y0: e.clientY, fired: false, dead: false };
+    track.classList.add('grab');
+    wake();
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id || g.fired || g.dead) return;
+    const T = travel();
+    const d = Math.max(-T, Math.min(T, e.clientY - g.y0));
+    setKnob(d, T);
+    if (Math.abs(d) >= T - 0.5) fire(d < 0 ? 'next' : 'prev');
+  });
+  const release = (e) => {
+    fingers.delete(e.pointerId);
+    if (fingers.size) return;                        // erst wenn alle Finger weg sind, ist der Regler wieder frei
+    g = null;
+    track.classList.remove('grab', 'hit', 'prev', 'void');
+    setKnob(0, travel());
+  };
+  pad.addEventListener('pointerup', release);
+  pad.addEventListener('pointercancel', release);
+  addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+  document.addEventListener('touchmove', (e) => { if (!e.target.closest('#code')) e.preventDefault(); }, { passive: false });
+
+  /* ---------- Bildschirm anlassen, nach einer Pause neu verbinden ---------- */
+  let lock = null;
+  async function wake() {
+    try {
+      if ('wakeLock' in navigator && document.visibilityState === 'visible' && (!lock || lock.released)) lock = await navigator.wakeLock.request('screen');
+    } catch (e) { /* manche Browser erlauben das nicht: dann geht der Bildschirm normal aus */ }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !link) return;
+    wake(); link.wake(); tries = 0; hello();
+  });
+
+  /* ---------- Start ---------- */
+  addEventListener('hashchange', () => { const r = L.cleanRoom(location.hash.slice(1)); if (r && r !== room) join(r); });
+  let start = L.cleanRoom(location.hash.slice(1));
+  if (!start) {
+    try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Date.now() - o.t < MAX_AGE) start = L.cleanRoom(o.room); } catch (e) { /* egal */ }
+  }
+  if (start) join(start);
+  window.isignRemote = { get state() { return { room, got, lost, pending: pending.size, pref: link ? link.pref : -1 }; } };
+})();
+</script>
+</body>
+</html>
